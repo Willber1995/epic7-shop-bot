@@ -20,3 +20,4 @@ state.js
 *.log
 
 .DS_Store
+lifetime.json

@@ -36,6 +36,7 @@ BRIGHT_TH = 70
 GOLD_MIN = 500_000
 HTTP_PORT = 8787
 STATE_FILE = "state.js"
+LIFETIME_FILE = "lifetime.json"  # 终生统计: 跨次运行累积,出货率靠它算
 
 REFRESH_BTN = (0.176, 0.917)
 REFRESH_CONFIRM = (0.585, 0.640)
@@ -43,6 +44,7 @@ REFRESH_CONFIRM = (0.585, 0.640)
 TPL = {
     "bookmark": "Feature_screenshot/bookmark.png",
     "mystic": "Feature_screenshot/mystic.png",
+    "friend": "Feature_screenshot/friend.png",
     "confirm": "Feature_screenshot/confirm_btn.png",
     "refresh_ok": "Feature_screenshot/confirm_refresh.png",
     "lobby_entry": "Feature_screenshot/lobby_shop_entry.png",
@@ -51,7 +53,9 @@ TPL = {
 TARGETS = [
     ("誓约书签", TPL["bookmark"], 184000),
     ("神秘奖牌", TPL["mystic"], 280000),
+    ("友情点数", TPL["friend"], 18000),
 ]
+FRIEND = "友情点数"  # 唯一可开关的目标,前端勾选框控制
 
 _lock = threading.Lock()
 state = {
@@ -60,18 +64,60 @@ state = {
     "max_round": 5,
     "stats": {"gold": 0, "diamond": 0, "bought": {}, "gold_left": None},
     "log": [],
+    "seq": 0,  # 日志版本号: log 会被裁到 300 条,前端靠它判断要不要重绘
+    "friend": True,  # 友情点数开关,前端勾选框同步用
     "running": False,
     "paused": False,
     "updated": time.time(),
 }
 _cmd = {"start": threading.Event(), "pause": threading.Event(), "stop": threading.Event(),
-        "rounds": 5, "shutdown": threading.Event()}
+        "rounds": 5, "friend": True, "shutdown": threading.Event()}
 
 
 def _write_state():
     state["updated"] = time.time()
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         f.write("window.E7_STATE = " + json.dumps(state, ensure_ascii=False) + ";\n")
+
+
+def load_lifetime():
+    """终生统计(跨次运行累积): 钻石/金币/各目标件数/每轮明细。"""
+    try:
+        with open(LIFETIME_FILE, encoding="utf-8") as f:
+            lt = json.load(f)
+    except (OSError, ValueError):
+        lt = {}
+    lt.setdefault("diamonds", 0)
+    lt.setdefault("gold", 0)
+    lt.setdefault("bought", {})
+    lt.setdefault("runs", [])
+    for name, _, _ in TARGETS:
+        lt["bought"].setdefault(name, 0)
+    return lt
+
+
+def commit_run():
+    """本次运行结束: 战果并进终生统计(有买过或刷过才记),返回是否记了。
+    批次记录永久保留,不裁剪。"""
+    s = state["stats"]
+    if not s["bought"] and not s["diamond"]:
+        return False
+    with _lock:
+        lt = load_lifetime()
+        lt["diamonds"] += s["diamond"]
+        lt["gold"] += s["gold"]
+        for name, cnt in s["bought"].items():
+            lt["bought"][name] = lt["bought"].get(name, 0) + cnt
+        lt["runs"].append({
+            "t": state.get("batch_start") or time.strftime("%m-%d %H:%M"),
+            "end": time.strftime("%m-%d %H:%M"),
+            "refreshes": s["diamond"] // 3,  # 一发 = 一次刷新 = 3 钻
+            "rounds": state.get("round", 0),
+            "diamonds": s["diamond"], "gold": s["gold"], "bought": dict(s["bought"]),
+        })
+        with open(LIFETIME_FILE, "w", encoding="utf-8") as f:
+            json.dump(lt, f, ensure_ascii=False, indent=1)
+    return True
 
 
 def checkpoint():
@@ -83,6 +129,7 @@ def checkpoint():
         state["paused"] = True
         _write_state()
         entry = {"t": time.strftime("%H:%M:%S"), "state": "PAUSED", "msg": "已暂停,等待继续…", "level": "warn"}
+        state["seq"] = state.get("seq", 0) + 1
         state["log"].append(entry)
         state["log"] = state["log"][-300:]
         _write_state()
@@ -93,6 +140,7 @@ def checkpoint():
         if _cmd["stop"].is_set():
             raise RuntimeError("用户停止")
         entry = {"t": time.strftime("%H:%M:%S"), "state": "PAUSED", "msg": "已继续", "level": "ok"}
+        state["seq"] = state.get("seq", 0) + 1
         state["log"].append(entry)
         state["log"] = state["log"][-300:]
         _write_state()
@@ -110,11 +158,25 @@ def wait(sec):
         time.sleep(min(0.15, left))
 
 
+def note(msg, level="info"):
+    """只追加日志、不动状态机状态(HTTP 线程里用,避免撞上 pause/stop 检查点)。"""
+    with _lock:
+        st = state["state"]
+        state["seq"] = state.get("seq", 0) + 1
+        entry = {"t": time.strftime("%H:%M:%S"), "state": st, "msg": msg, "level": level}
+        state["log"].append(entry)
+        state["log"] = state["log"][-300:]
+        _write_state()
+    tag = {"info": "ℹ", "ok": "✓", "warn": "⚠", "err": "✗", "buy": "💰"}.get(level, "·")
+    print(f"[{entry['t']}] {tag} [{st}] {msg}", flush=True)
+
+
 def emit(st, msg, level="info"):
     checkpoint()
 
     with _lock:
         state["state"] = st
+        state["seq"] = state.get("seq", 0) + 1
         entry = {"t": time.strftime("%H:%M:%S"), "state": st, "msg": msg, "level": level}
         state["log"].append(entry)
         state["log"] = state["log"][-300:]
@@ -152,30 +214,44 @@ def bright(img, x, y, tw, th):
     return float(np.mean(img[y1:y2, x1:x2]))
 
 
+def ensure_adb():
+    """设备掉线自动重连: 模拟器重开/电脑睡眠后 5555 常变 offline,手动 adb connect 才恢复。"""
+    for _ in range(3):
+        if "ok" in os.popen(f"adb -s {DEVICE} shell echo ok 2>/dev/null").read():
+            return True
+        os.system(f"adb connect {DEVICE} >/dev/null 2>&1")
+        time.sleep(1.5)
+    return False
+
+
 def capture(name="cap.png"):
     p = screencap(DEVICE, name)
+    if not p and ensure_adb():
+        p = screencap(DEVICE, name)
     if not p:
         return None
     return cv2.imread(p, 0)
 
 
 def read_gold(img=None):
-    """OCR 顶栏金币,返回 int 或 None。"""
+    """OCR 顶栏金币。裁剪只取金币数字段(钻石图标左侧),逗号被 Tesseract 吞掉也能读。"""
     if img is None:
         img = capture("gold.png")
     if img is None:
         return None
-    crop = img[8:48, 740:875]
+    # 只截金币数字: 数字右对齐、紧贴钻石图标左侧(图标 x≈872),往左留足 9 位数的位置
+    crop = img[6:54, 690:860]
     big = cv2.resize(crop, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
     gray = cv2.cvtColor(big, cv2.COLOR_BGR2GRAY) if big.ndim == 3 else big
-    txt = pytesseract.image_to_string(gray, config="--psm 8 -c tessedit_char_whitelist=0123456789,").strip()
-    m = re.search(r"\d{1,3}(?:,\d{3})+", txt)
-    if m:
-        return int(m.group(0).replace(",", ""))
-    m = re.match(r"\d{4,}", txt.replace(",", ""))
-    if m:
-        return int(m.group(0))
-    return None
+    txt = pytesseract.image_to_string(gray, config="--psm 7 -c tessedit_char_whitelist=0123456789,")
+    digits = re.sub(r"\D", "", txt)
+    # 金币实测 ≥ 6 位; 位数太少多半是截到了钻石, 读不干净就返回 None 让上层放行,
+    # 宁可放过也不能把乱码当成低金币去误触发 GOLD_BLOCK
+    if len(digits) < 4 or len(digits) > 11:
+        return None
+    if "," not in txt and len(digits) <= 4:
+        return None
+    return int(digits)
 
 
 def gold_gate(reason):
@@ -226,6 +302,11 @@ def ensure_clean(reason=""):
     return refresh_dialog(capture("clean.png")) is None
 
 
+def active_targets():
+    """按前端开关过滤目标: 友情点数可临时关掉。"""
+    return [t for t in TARGETS if _cmd["friend"] or t[0] != FRIEND]
+
+
 def scan_screen(st_name, tag, bought, failed=None):
     emit(st_name, f"{tag} 开始扫描")
     img = capture(f"full_{tag}.png")
@@ -249,7 +330,7 @@ def scan_screen(st_name, tag, bought, failed=None):
         img2 = capture(f"full_{tag}.png")
         if img2 is not None:
             img = img2
-    for name, tpath, price in TARGETS:
+    for name, tpath, price in active_targets():
         if name in bought:
             continue
         anchor, sc = match(img, tpath)
@@ -389,10 +470,10 @@ def enter_shop():
         if pt:
             emit("ENTER_SHOP", f"已在秘密商店 (按钮命中 {sc:.3f}),位于列表顶部,开始正式运作", "ok")
             return
-        # 在大厅且入口可见: 点击进入(可点区在图标上,不在文字)
-        pt, sc = match(img, TPL["lobby_entry"], th=0.85)
+        # 在大厅且入口可见: 点击进入(模板是「??」图标本体,中心即点击点)
+        pt, sc = match(img, TPL["lobby_entry"], (0, 250, 260, 460), th=0.85)
         if pt:
-            tx, ty = pt[0] - 53, pt[1] - 10  # 模板中心 → 图标中心
+            tx, ty = pt[0], pt[1]
             emit("LOBBY", f"大厅找到「秘密商店」入口 ({tx:.0f},{ty:.0f}) 分{sc:.3f} → 点击进入", "ok")
             tap(DEVICE, tx, ty)
             wait(2.0)
@@ -479,10 +560,10 @@ def run_rounds(max_round):
     with _lock:
         state["stats"] = {"gold": 0, "diamond": 0, "bought": {}, "gold_left": None}
         state["round"] = 0
+        state["batch_start"] = time.strftime("%m-%d %H:%M")
     emit("BOOT", "状态机启动,检查连接", "ok")
-    chk = os.popen(f"adb -s {DEVICE} shell echo ok").read()
-    if "ok" not in chk:
-        emit("ERROR", f"设备 {DEVICE} 未连接", "err")
+    if not ensure_adb():
+        emit("ERROR", f"设备 {DEVICE} 连不上: 确认模拟器开着且开了 ADB 调试,或改文件顶部 DEVICE", "err")
         return
     ensure_clean("BOOT")
     enter_shop()  # 必须先进店,顶栏才有金币可读
@@ -539,6 +620,9 @@ def worker():
                     emit("ERROR", f"{e}", "err")
                     traceback.print_exc()
             finally:
+                if commit_run():
+                    lt = load_lifetime()
+                    note(f"已记入终生统计: 累积刷新 {lt['diamonds']//3} 次 / {lt['bought']}", "ok")
                 with _lock:
                     state["running"] = False
                     state["paused"] = False
@@ -574,6 +658,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._ok(f.read(), "text/html; charset=utf-8")
         elif u.path == "/state.js":
             with _lock:
+                state["lifetime"] = load_lifetime()
                 _write_state()
             with open(STATE_FILE, "rb") as f:
                 self._ok(f.read(), "application/javascript; charset=utf-8")
@@ -581,10 +666,18 @@ class Handler(BaseHTTPRequestHandler):
             rounds = int(q.get("rounds", ["5"])[0])
             rounds = max(1, min(rounds, 333))
             _cmd["rounds"] = rounds
+            if "friend" in q:
+                _cmd["friend"] = q["friend"][0] not in ("0", "false")
+                state["friend"] = _cmd["friend"]
             _cmd["pause"].clear()
             _cmd["stop"].clear()
             _cmd["start"].set()
-            self._ok(json.dumps({"ok": True, "rounds": rounds}).encode())
+            self._ok(json.dumps({"ok": True, "rounds": rounds, "friend": _cmd["friend"]}).encode())
+        elif u.path == "/api/friend":
+            _cmd["friend"] = q.get("on", ["1"])[0] not in ("0", "false")
+            state["friend"] = _cmd["friend"]
+            note(f"友情点数开关 → {'开' if _cmd['friend'] else '关'}", "ok" if _cmd["friend"] else "warn")
+            self._ok(json.dumps({"ok": True, "friend": _cmd["friend"]}).encode())
         elif u.path == "/api/pause":
             _cmd["pause"].set()
             self._ok(b'{"ok":true}')
@@ -603,12 +696,58 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
 
 
+def _selftest():
+    """无设备自检: 用仓库里的实拍切片验证入口识别不误判、点击点落在图标上。"""
+    fx = cv2.imread("Feature_screenshot/selftest.png", 0)  # 上=大厅 下=商店
+    lobby, shop = fx[:300], fx[300:]
+    roi = (0, 50, 260, 260)  # 全屏 ROI (0,250,260,460) 在这张切片里的坐标
+    pt, sc = match(lobby, TPL["lobby_entry"], roi, th=0.85)
+    assert pt and sc > 0.9, (pt, sc)
+    assert abs(pt[0] - 60) < 3 and abs(pt[1] - 127) < 3, pt  # 图标中心 (60,327) - 切片偏移 200
+    assert match(shop, TPL["lobby_entry"], roi, th=0.85)[0] is None
+    # 金币条切片: 只认金币数字, 不能被右边的钻石数字带偏
+    bar = cv2.imread("Feature_screenshot/selftest_gold.png", 0)
+    assert read_gold(bar) == 61916596, read_gold(bar)
+    # 友情点数行: 名字锚点要落在行内, 且没跟其它商品串味
+    row = cv2.imread("Feature_screenshot/selftest_friend.png", 0)
+    pt, sc = match(row, TPL["friend"])
+    assert pt and sc > 0.95, (pt, sc)
+    assert abs(pt[0] - 76) < 3 and abs(pt[1] - 53) < 3, pt
+    # 友情点数开关: 关掉后本轮目标里就没有它
+    _cmd["friend"] = False
+    assert FRIEND not in [t[0] for t in active_targets()]
+    _cmd["friend"] = True
+    assert FRIEND in [t[0] for t in active_targets()]
+    # 终生统计: 战果并进汇总, 空战果不记, 批次记录永久保留
+    global LIFETIME_FILE
+    import tempfile
+    LIFETIME_FILE = os.path.join(tempfile.mkdtemp(), "lt.json")
+    state["batch_start"] = "01-01 10:00"
+    state["stats"] = {"gold": 368000, "diamond": 6, "bought": {"誓约书签": 2}, "gold_left": None}
+    state["round"] = 3
+    assert commit_run()
+    lt = load_lifetime()
+    assert lt["diamonds"] == 6 and lt["bought"]["誓约书签"] == 2 and len(lt["runs"]) == 1, lt
+    assert lt["runs"][0]["refreshes"] == 2 and lt["runs"][0]["t"] == "01-01 10:00", lt["runs"]
+    state["stats"] = {"gold": 18000, "diamond": 3, "bought": {"友情点数": 1}, "gold_left": None}
+    assert commit_run()
+    lt = load_lifetime()
+    assert len(lt["runs"]) == 2 and lt["bought"]["友情点数"] == 1, lt["runs"]  # 上一批没被裁掉
+    state["stats"] = {"gold": 0, "diamond": 0, "bought": {}, "gold_left": None}
+    assert not commit_run()
+    print("selftest ok")
+
+
 if __name__ == "__main__":
+    import sys
+    if "--selftest" in sys.argv:
+        _selftest()
+        raise SystemExit
     emit("IDLE", "状态机就绪,等待前端「开始」", "ok")
     t = threading.Thread(target=worker, daemon=True)
     t.start()
-    srv = ThreadingHTTPServer(("127.0.0.1", HTTP_PORT), Handler)
-    print(f"控制服务: http://127.0.0.1:{HTTP_PORT}/  (monitor.html 同端口可直接打开)", flush=True)
+    srv = ThreadingHTTPServer(("0.0.0.0", HTTP_PORT), Handler)
+    print(f"控制服务: http://0.0.0.0:{HTTP_PORT}/  (局域网可用 http://192.168.0.106:{HTTP_PORT}/ 访问)", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

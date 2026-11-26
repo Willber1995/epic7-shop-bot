@@ -22,13 +22,15 @@
   .ctrl { background:var(--card); border:1px solid #232a38; border-radius:10px; padding:14px 16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
   .ctrl label { color:var(--dim); font-size:13px; }
   .ctrl input[type=number] { width:72px; background:#0c1017; border:1px solid #2a3347; color:#fff; border-radius:6px; padding:7px 10px; font-size:15px; text-align:center; }
+  .ctrl input[type=checkbox] { width:16px; height:16px; accent-color:var(--ok); cursor:pointer; }
+  .sw { display:flex; align-items:center; gap:6px; color:var(--ink) !important; font-size:13px; cursor:pointer; user-select:none; }
   button { border:0; border-radius:8px; padding:9px 20px; font-size:14px; font-weight:600; cursor:pointer; color:#fff; }
   button:disabled { opacity:.4; cursor:not-allowed; }
   #btnStart { background:#1f7a4d; }
   #btnPause { background:#8a6d1f; }
   #btnStop { background:#8a2b33; }
   button:hover:not(:disabled) { filter:brightness(1.15); }
-  .states { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .states { display:flex; gap:6px; flex-wrap:wrap; }
   .chip { padding:4px 10px; border-radius:6px; background:#1a2030; color:#5a6478; font-size:12px; font-family:ui-monospace,monospace; }
   .chip.cur { background:#2a4a6e; color:#fff; font-weight:700; }
   .chip.done { background:#1a3328; color:var(--ok); }
@@ -46,6 +48,13 @@
   .line.buy .m { color:var(--buy); font-weight:600; }
   .line.info .m { color:var(--ink); }
   .tip { font-size:12px; color:var(--dim); margin-bottom:14px; }
+  .fold { margin-bottom:14px; }
+  .fold > summary { cursor:pointer; color:var(--dim); font-size:12.5px; padding:6px 2px; user-select:none; list-style:none; }
+  .fold > summary::-webkit-details-marker { display:none; }
+  .fold > summary::before { content:"▸ "; }
+  .fold[open] > summary::before { content:"▾ "; }
+  .fold > summary:hover { color:var(--ink); }
+  #runs { background:var(--card); border:1px solid #232a38; border-radius:10px; padding:6px 14px; font:12.5px/1.7 ui-monospace,Menlo,Consolas,monospace; max-height:220px; overflow-y:auto; }
 </style>
 </head>
 <body>
@@ -61,13 +70,12 @@
 <div class="ctrl">
   <label for="rounds">刷新轮次</label>
   <input type="number" id="rounds" min="1" max="333" value="5">
+  <label class="sw" title="关掉后本轮扫描只买书签/奖牌,随时可切"><input type="checkbox" id="friend" checked>刷友情点数</label>
   <button id="btnStart">▶ 开始</button>
   <button id="btnPause" disabled>⏸ 暂停</button>
   <button id="btnStop" disabled>⏹ 停止</button>
   <span class="tip" style="margin:0">启动时识别一次金币，购买本地扣减；仅余额不足 50 万时复核并停止</span>
 </div>
-
-<div class="states" id="flow"></div>
 
 <div class="row">
   <div class="card"><div class="k">轮次</div><div class="v" id="round">–</div></div>
@@ -76,6 +84,22 @@
   <div class="card"><div class="k">钻石消耗</div><div class="v" id="dia" style="color:#6eb6ff">0</div></div>
   <div class="card"><div class="k">购买明细</div><div class="v" id="bought" style="font-size:14px">无</div></div>
 </div>
+
+<details class="fold" id="flowFold">
+  <summary>状态机流程 (点开看)</summary>
+  <div class="states" id="flow"></div>
+</details>
+
+<div class="row">
+  <div class="card"><div class="k">终生刷新</div><div class="v" id="ltRefresh">–</div></div>
+  <div class="card"><div class="k">终生钻石</div><div class="v" id="ltDia" style="color:#6eb6ff">–</div></div>
+  <div class="card" style="flex:2"><div class="k">终生出货率</div><div class="v" id="ltRate" style="font-size:13px;line-height:1.8;font-weight:400">–</div></div>
+</div>
+
+<details class="fold" id="runFold">
+  <summary>批次记录 <span id="runCount" style="color:var(--dim)"></span></summary>
+  <div id="runs">还没有记录</div>
+</details>
 
 <div id="log"></div>
 
@@ -87,7 +111,7 @@ const PILL = {BOOT:"",SCAN1:"",SWIPE:"",REFRESH_OPEN:"",REFRESH_DIALOG:"",REFRES
   ENTER_SHOP:"ok",
   BUY_TAP:"buy",BUY_CONFIRM:"buy",REFRESH_CONFIRM:"buy",GOLD_CHECK:"ok",
   DONE:"ok",PAUSED:"warn",GOLD_BLOCK:"err",ERROR:"err"};
-let lastLen = -1, paused = false, apiUp = null;
+let lastSeq = -1, paused = false, apiUp = null;
 
 function esc(t){return t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
 
@@ -109,6 +133,30 @@ function render(){
   document.getElementById("dia").textContent = (s.stats.diamond||0).toLocaleString();
   const b = Object.entries(s.stats.bought||{}).map(([k,v])=>k+"×"+v).join("  ");
   document.getElementById("bought").textContent = b || "无";
+  document.getElementById("friend").checked = s.friend !== false;
+
+  // 终生统计: 刷新次数按 3 钻/次 反算, 出货率 = 多少次刷新出一个
+  const lt = s.lifetime || {};
+  const draws = Math.floor((lt.diamonds || 0) / 3);
+  document.getElementById("ltRefresh").textContent = draws.toLocaleString();
+  document.getElementById("ltDia").textContent = (lt.diamonds || 0).toLocaleString();
+  const lb = lt.bought || {};
+  document.getElementById("ltRate").innerHTML = Object.keys(lb).map(n => {
+    const c = lb[n] || 0;
+    if (!c || !draws) return `${esc(n)} ${c} 个 · 还没出过`;
+    const pct = c / draws * 100;
+    const shown = pct >= 10 ? pct.toFixed(1) : pct.toFixed(2);  // 小概率多留一位小数
+    return `${esc(n)} ${c} 个 · 出货率 ${shown}%/发 · 每 ${(draws / c).toFixed(1)} 刷 1 个`;
+  }).join("<br>") || "–";
+  // 批次记录: 每批刷了多少发、出了什么, 全部保留(新的在上)
+  const runs = (lt.runs || []).slice().reverse();
+  document.getElementById("runCount").textContent = runs.length ? `(共 ${runs.length} 批)` : "";
+  document.getElementById("runs").innerHTML = runs.length ? runs.map(r => {
+    const bb = Object.entries(r.bought || {}).map(([k, v]) => k + "×" + v).join("  ") || "无货";
+    const shots = r.rounds || r.refreshes || Math.floor((r.diamonds || 0) / 3);
+    const span = r.end && r.end !== r.t ? `${esc(r.t)}→${esc(r.end)}` : esc(r.t);
+    return `<div class="line"><span class="t">${span}</span><span class="s">${shots} 发</span><span class="m">${esc(bb)} · ${r.diamonds || 0} 钻</span></div>`;
+  }).join("") : "还没有记录";
 
   const seen = new Set(s.log.map(x=>x.state));
   document.getElementById("flow").innerHTML = FLOW.map(st=>{
@@ -120,12 +168,15 @@ function render(){
   }).join("");
 
   const log = document.getElementById("log");
-  if (s.log.length !== lastLen){
+  // 后端 log 只保留最近 300 条,条数会停在 300 不动,必须看 seq 才知道有没有新日志
+  const seq = s.seq ?? s.log.length;
+  if (seq !== lastSeq){
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
     log.innerHTML = s.log.map(e =>
       `<div class="line ${LEVEL[e.level]||"info"}"><span class="t">${e.t}</span><span class="s">[${e.state}]</span><span class="m">${esc(e.msg)}</span></div>`
     ).join("");
-    lastLen = s.log.length;
-    log.scrollTop = log.scrollHeight;
+    lastSeq = seq;
+    if (atBottom) log.scrollTop = log.scrollHeight;  // 你往上翻历史时别硬拽回来
   }
 
   paused = !!s.paused;
@@ -160,8 +211,10 @@ function setSvc(ok){
 
 document.getElementById("btnStart").onclick = () => {
   const n = Math.max(1, Math.min(333, parseInt(document.getElementById("rounds").value)||5));
-  api("/api/start?rounds=" + n);
+  const f = document.getElementById("friend").checked ? 1 : 0;
+  api("/api/start?rounds=" + n + "&friend=" + f);
 };
+document.getElementById("friend").onchange = (e) => api("/api/friend?on=" + (e.target.checked ? 1 : 0));
 document.getElementById("btnPause").onclick = () => {
   api(paused ? "/api/resume" : "/api/pause");
 };
