@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<title>第七史诗助手 · EAB</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#0b1120; --panel:#131d31; --panel-2:#18253d; --text:#f3f7ff;
+  --muted:#94a5c2; --line:rgba(255,255,255,.09); --accent:#7c9cff;
+  --accent-2:#66dfc6; --danger:#ff8585; --warn:#f7bd6a;
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scrollbar-gutter:stable; background:var(--bg); }
+body {
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;
+  background:linear-gradient(180deg,#16223f 0,var(--bg) 460px); background-attachment:fixed;
+}
+main { width:min(100%,1120px); margin:auto; padding:26px 18px 72px; }
+header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin:8px 2px 20px; }
+.eyebrow { margin:0 0 7px; color:var(--accent-2); font-size:12px; font-weight:800; letter-spacing:.13em; }
+h1 { margin:0; font-size:32px; letter-spacing:-.045em; line-height:1.1; }
+h1 .brand-dot { color:var(--muted); font-weight:400; }
+.sub { margin:9px 0 0; color:var(--muted); font-size:13px; }
+.status-chip {
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; padding:8px 12px;
+  border:1px solid var(--line); border-radius:999px; background:rgba(14,24,43,.72);
+  color:var(--muted); font-size:12px; font-weight:700; white-space:nowrap;
+}
+.status-chip::before { content:''; width:7px; height:7px; border-radius:50%; background:#5c6b85; }
+.status-chip.on { color:var(--accent-2); border-color:rgba(102,223,198,.4); background:rgba(102,223,198,.1); }
+.status-chip.on::before { background:var(--accent-2); box-shadow:0 0 10px rgba(102,223,198,.65); }
+.status-chip.warn { color:var(--warn); border-color:rgba(247,189,106,.4); }
+.status-chip.warn::before { background:var(--warn); }
+.tabs {
+  display:flex; gap:4px; margin:0 2px 14px; padding:5px; border:1px solid rgba(255,255,255,.07);
+  border-radius:16px; background:linear-gradient(180deg,rgba(23,36,60,.9),rgba(12,20,35,.94));
+  box-shadow:0 12px 30px rgba(1,6,19,.3),inset 0 1px rgba(255,255,255,.05);
+  overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar { display:none; }
+.tab {
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; padding:8px 13px;
+  white-space:nowrap; border:1px solid transparent; border-radius:11px; background:transparent;
+  color:#8b9cba; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
+  transition:color .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.tab:hover { color:var(--text); background:rgba(255,255,255,.05); }
+.tab.active {
+  color:var(--text); border-color:rgba(124,156,255,.5);
+  background:linear-gradient(180deg,rgba(124,156,255,.3),rgba(124,156,255,.13));
+  box-shadow:0 6px 18px rgba(78,110,255,.22),inset 0 1px rgba(255,255,255,.14);
+}
+.tab:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--accent-2); outline-offset:2px; }
+.tab .dot { width:6px; height:6px; border-radius:50%; background:#4d5d77; }
+.tab .dot.on { background:var(--accent-2); box-shadow:0 0 8px rgba(102,223,198,.6); }
+.tab .dot.run { background:var(--accent); box-shadow:0 0 8px rgba(124,156,255,.7); }
+.session-tabs { max-width:520px; }
+.mode-tabs { position:sticky; top:8px; z-index:5; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.card {
+  margin:0 2px 14px; padding:18px; border:1px solid var(--line); border-radius:16px;
+  background:linear-gradient(145deg,rgba(23,36,60,.92),rgba(13,23,42,.96));
+  box-shadow:0 12px 30px rgba(1,6,19,.22);
+}
+.card h2 { margin:0 0 14px; font-size:14px; letter-spacing:.02em; color:var(--text); }
+.card h2 small { color:var(--muted); font-weight:500; font-size:12px; margin-left:8px; }
+.conn-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.conn-pill { display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+.conn-pill::before { content:''; width:8px; height:8px; border-radius:50%; background:#cb5c5c; }
+.conn-pill.on { color:var(--accent-2); }
+.conn-pill.on::before { background:var(--accent-2); box-shadow:0 0 9px rgba(102,223,198,.6); }
+.form-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 16px; }
+.form-grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.field { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.field > span, .field-label { color:var(--muted); font-size:12px; font-weight:600; }
+.field .hint { color:#7183a2; font-size:11px; line-height:1.5; }
+input[type=text], input[type=number], select {
+  width:100%; height:38px; padding:0 11px; border:1px solid var(--line); border-radius:11px;
+  background:rgba(8,17,33,.78); color:var(--text); font:inherit; font-size:13px; outline:none;
+}
+input[type=number] { font-variant-numeric:tabular-nums; }
+input:focus, select:focus { border-color:rgba(124,156,255,.65); box-shadow:0 0 0 3px rgba(124,156,255,.14); }
+input:disabled, select:disabled { opacity:.48; cursor:not-allowed; }
+select option { background:#101a2d; color:var(--text); }
+.checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:14px; }
+.check {
+  display:flex; align-items:center; gap:9px; padding:10px 12px; border:1px solid var(--line);
+  border-radius:12px; background:rgba(255,255,255,.03); color:var(--text); font-size:12.5px;
+  font-weight:600; cursor:pointer;
+}
+.check input { width:auto; margin:0; accent-color:var(--accent); }
+.check:has(input:disabled) { opacity:.5; cursor:not-allowed; }
+.row { display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+.row.grow { align-items:stretch; }
+.row.grow > .field { flex:1 1 180px; }
+.btn {
+  height:38px; padding:0 15px; border:1px solid var(--line); border-radius:11px;
+  background:rgba(255,255,255,.04); color:var(--text); font:inherit; font-size:12.5px;
+  font-weight:700; cursor:pointer; white-space:nowrap; transition:border-color .14s,background .14s,opacity .14s;
+}
+.btn:hover:not(:disabled) { border-color:rgba(124,156,255,.5); background:rgba(124,156,255,.1); }
+.btn:disabled { opacity:.42; cursor:not-allowed; }
+.btn.primary {
+  border-color:rgba(124,156,255,.55); color:#fff;
+  background:linear-gradient(135deg,rgba(124,156,255,.42),rgba(92,122,255,.24));
+  box-shadow:0 8px 20px rgba(78,110,255,.18);
+}
+.btn.danger { color:var(--danger); border-color:rgba(255,133,133,.32); background:rgba(255,133,133,.08); }
+.btn.mint { color:var(--accent-2); border-color:rgba(102,223,198,.38); background:rgba(102,223,198,.09); }
+.runbar {
+  display:flex; align-items:center; flex-wrap:wrap; gap:9px; padding:12px 14px; margin-bottom:14px;
+  border:1px solid var(--line); border-radius:13px; background:rgba(8,17,33,.48);
+}
+.runbar .status { flex:1 1 200px; min-width:0; color:var(--muted); font-size:12.5px; }
+.runbar .status b { color:var(--text); font-weight:700; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:9px; }
+.stat { padding:12px 13px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.03); }
+.stat .k { display:block; color:var(--muted); font-size:11px; margin-bottom:5px; }
+.stat .v { display:block; color:var(--accent-2); font-size:17px; font-weight:750; font-variant-numeric:tabular-nums; word-break:break-word; }
+.daily-list { display:grid; gap:8px; }
+.daily-row {
+  display:flex; align-items:flex-start; gap:12px; padding:12px 13px;
+  border:1px solid var(--line); border-radius:13px; background:rgba(255,255,255,.03);
+}
+.daily-row:has(input:checked) { border-color:rgba(124,156,255,.38); background:rgba(124,156,255,.07); }
+.daily-row input { width:auto; margin:3px 0 0; accent-color:var(--accent); flex:0 0 auto; }
+.daily-main { flex:1; min-width:0; }
+.daily-name { display:block; color:var(--text); font-size:13px; font-weight:750; }
+.daily-desc { display:block; margin-top:3px; color:#8fa1bd; font-size:11.5px; line-height:1.55; }
+.daily-move { display:flex; flex:0 0 auto; gap:4px; margin-top:1px; }
+.move-btn {
+  width:28px; height:28px; padding:0; border:1px solid var(--line); border-radius:8px;
+  background:rgba(255,255,255,.04); color:var(--muted); font:inherit; font-size:13px; font-weight:700;
+  cursor:pointer; line-height:1;
+}
+.move-btn:hover:not(:disabled) { color:var(--text); border-color:rgba(124,156,255,.5); background:rgba(124,156,255,.12); }
+.move-btn:disabled { opacity:.28; cursor:not-allowed; }
+.move-btn:focus-visible { outline:2px solid var(--accent-2); outline-offset:2px; }
+.daily-state {
+  flex:0 0 auto; margin-top:1px; padding:3px 8px; border-radius:999px; white-space:nowrap;
+  border:1px solid var(--line); color:var(--muted); font-size:11px; font-weight:700;
+}
+.daily-state[data-kind="running"] { color:var(--accent); border-color:rgba(124,156,255,.45); background:rgba(124,156,255,.12); }
+.daily-state[data-kind="done"] { color:var(--accent-2); border-color:rgba(102,223,198,.4); background:rgba(102,223,198,.09); }
+.daily-state[data-kind="failed"] { color:var(--danger); border-color:rgba(255,133,133,.4); background:rgba(255,133,133,.08); }
+.daily-state[data-kind="stopped"] { color:var(--warn); border-color:rgba(247,189,106,.4); background:rgba(247,189,106,.08); }
+.daily-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:9px; margin-top:12px; }
+.empty { color:#7183a2; font-size:12px; padding:4px 1px; }
+.guide { margin:12px 0 0; color:#8fa1bd; font-size:12px; line-height:1.7; }
+.log-card { padding:0; overflow:hidden; }
+.log-head { display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); }
+.log-head h2 { margin:0; font-size:13px; }
+.log-head .spacer { flex:1; }
+.log-tools { display:flex; align-items:center; gap:8px; }
+.log-tools label { display:inline-flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; }
+.log-tools input { accent-color:var(--accent); }
+.log-list {
+  height:300px; overflow:auto; padding:12px 16px; background:#07101d;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:12px; line-height:1.65;
+  color:#c7d4ea; white-space:pre-wrap; overflow-wrap:anywhere;
+}
+.log-line { display:flex; gap:9px; }
+.log-line .t { flex:0 0 auto; color:#60708c; }
+.log-line .m { min-width:0; }
+.log-line.warning .m { color:var(--warn); }
+.log-line.error .m, .log-line.critical .m { color:var(--danger); }
+.log-line.debug .m { color:#7d8da8; }
+.toast {
+  position:fixed; left:50%; bottom:24px; z-index:20; transform:translate(-50%,16px);
+  max-width:min(90vw,560px); padding:10px 15px; border:1px solid rgba(124,156,255,.45);
+  border-radius:12px; background:rgba(19,29,49,.96); color:var(--text); font-size:13px;
+  box-shadow:0 14px 40px rgba(1,6,19,.55); opacity:0; pointer-events:none; transition:.18s ease;
+}
+.toast.show { opacity:1; transform:translate(-50%,0); }
+.toast.error { border-color:rgba(255,133,133,.55); color:#ffd7d7; }
+.save-state { color:#7183a2; font-size:11px; margin-left:8px; }
+@media (max-width:760px) {
+  main { padding:18px 12px 56px; }
+  h1 { font-size:25px; }
+  header { flex-direction:column; gap:12px; }
+  .form-grid, .form-grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .checks { grid-template-columns:1fr; }
+  .mode-tabs { top:4px; }
+  .log-list { height:260px; }
+}
+@media (max-width:480px) {
+  .form-grid, .form-grid.two { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">EPIC SEVEN · ASSISTANT</p>
+      <h1>第七史诗助手 <span class="brand-dot">·</span> EAB</h1>
+      <p class="sub">网页控制台 · 本地运行 · 数据只保存在这台电脑</p>
+    </div>
+    <div id="headStatus" class="status-chip">未连接</div>
+  </header>
+
+  <div id="sessionTabs" class="tabs session-tabs" role="tablist" aria-label="会话"></div>
+
+  <section class="card conn-card" aria-label="ADB 连接">
+    <div class="conn-head">
+      <span id="connPill" class="conn-pill">未连接 ADB</span>
+      <span style="color:#7183a2;font-size:11px">ADB 调试端口</span>
+    </div>
+    <div class="row grow">
+      <div class="field"><span>IP 地址</span><input id="conn_ip" type="text" data-bind="connection.ip" autocomplete="off" spellcheck="false"></div>
+      <div class="field" style="max-width:130px"><span>端口</span><input id="conn_port" type="text" inputmode="numeric" data-bind="connection.port" autocomplete="off"></div>
+      <div class="field" style="flex:1 1 230px"><span>扫描到的设备</span><select id="device_select"></select></div>
+      <button class="btn" id="scanBtn" type="button">搜索设备</button>
+      <button class="btn primary" id="connectBtn" type="button">连接</button>
+      <button class="btn" id="disconnectBtn" type="button">断开</button>
+    </div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-bind="connection.debug_mode"> 调试模式（详细日志）</label>
+      <label class="check"><input type="checkbox" data-bind="connection.mumu_mode"> 使用 MuMu 模拟器（兼容拖动）</label>
+    </div>
+  </section>
+
+  <nav id="modeTabs" class="tabs mode-tabs" role="tablist" aria-label="功能">
+    <button class="tab" data-tab="daily" role="tab">每日任务</button>
+    <button class="tab" data-tab="shop" role="tab">秘密商店</button>
+    <button class="tab" data-tab="penguin" role="tab">企鹅</button>
+    <button class="tab" data-tab="chaos" role="tab">自动探索</button>
+    <button class="tab" data-tab="event" role="tab">活动</button>
+    <button class="tab" data-tab="arena" role="tab">竞技场清票</button>
+  </nav>
+
+  <section class="panel" data-panel="daily">
+    <div class="card">
+      <h2>每日任务编排<small>顺序可调 · 失败即停</small><span class="save-state"></span></h2>
+      <div id="dailyTasks" class="daily-list">
+        <div class="daily-row" data-task="bluestacks">
+          <input type="checkbox" id="daily_bluestacks" data-bind="daily.tasks.bluestacks" aria-label="打开本机 BlueStacks">
+          <label class="daily-main" for="daily_bluestacks">
+            <span class="daily-name">打开本机 BlueStacks</span>
+            <span class="daily-desc">检查 MAA 等应用是否在占用；空闲才打开本机 BlueStacks 并等待 ADB 就绪；被占用或前台是其他应用则报错退出，不抢占。</span>
+          </label>
+          <span class="daily-move">
+            <button class="move-btn" type="button" data-move="up" data-task="bluestacks" aria-label="上移：打开本机 BlueStacks">↑</button>
+            <button class="move-btn" type="button" data-move="down" data-task="bluestacks" aria-label="下移：打开本机 BlueStacks">↓</button>
+          </span>
+          <span class="daily-state" data-task-state="bluestacks">未启用</span>
+        </div>
+        <div class="daily-row" data-task="wake">
+          <input type="checkbox" id="daily_wake" data-bind="daily.tasks.wake" aria-label="唤醒并进入大厅">
+          <label class="daily-main" for="daily_wake">
+            <span class="daily-name">唤醒并进入大厅</span>
+            <span class="daily-desc">启动游戏，处理登录公告，确认主大厅菜单可见；可独立勾选用来测试连接。</span>
+          </label>
+          <span class="daily-move">
+            <button class="move-btn" type="button" data-move="up" data-task="wake" aria-label="上移：唤醒并进入大厅">↑</button>
+            <button class="move-btn" type="button" data-move="down" data-task="wake" aria-label="下移：唤醒并进入大厅">↓</button>
+          </span>
+          <span class="daily-state" data-task-state="wake">未启用</span>
+        </div>
+        <div class="daily-row" data-task="shop">
+          <input type="checkbox" id="daily_shop" data-bind="daily.tasks.shop" aria-label="秘密商店">
+          <label class="daily-main" for="daily_shop">
+            <span class="daily-name">秘密商店</span>
+            <span class="daily-desc">自动前往秘密商店，按「秘密商店」页的刷新次数与购买设置运行。</span>
+          </label>
+          <span class="daily-move">
+            <button class="move-btn" type="button" data-move="up" data-task="shop" aria-label="上移：秘密商店">↑</button>
+            <button class="move-btn" type="button" data-move="down" data-task="shop" aria-label="下移：秘密商店">↓</button>
+          </span>
+          <span class="daily-state" data-task-state="shop">未启用</span>
+        </div>
+        <div class="daily-row" data-task="penguin">
+          <input type="checkbox" id="daily_penguin" data-bind="daily.tasks.penguin" aria-label="企鹅购买">
+          <label class="daily-main" for="daily_penguin">
+            <span class="daily-name">企鹅购买</span>
+            <span class="daily-desc">主大厅 → 圣域 → 精灵之森 → 成长祭坛，按「企鹅」页的周期购买。</span>
+          </label>
+          <span class="daily-move">
+            <button class="move-btn" type="button" data-move="up" data-task="penguin" aria-label="上移：企鹅购买">↑</button>
+            <button class="move-btn" type="button" data-move="down" data-task="penguin" aria-label="下移：企鹅购买">↓</button>
+          </span>
+          <span class="daily-state" data-task-state="penguin">未启用</span>
+        </div>
+        <div class="daily-row" data-task="chaos">
+          <input type="checkbox" id="daily_chaos" data-bind="daily.tasks.chaos" aria-label="次元探索">
+          <label class="daily-main" for="daily_chaos">
+            <span class="daily-name">次元探索</span>
+            <span class="daily-desc">从主大厅进入次元探查，自动选择契约、招募/沿用阵容并探索，按「自动探索」页的目标次数运行。</span>
+          </label>
+          <span class="daily-move">
+            <button class="move-btn" type="button" data-move="up" data-task="chaos" aria-label="上移：次元探索">↑</button>
+            <button class="move-btn" type="button" data-move="down" data-task="chaos" aria-label="下移：次元探索">↓</button>
+          </span>
+          <span class="daily-state" data-task-state="chaos">未启用</span>
+        </div>
+        <div class="daily-row" data-task="arena">
+          <input type="checkbox" id="daily_arena" data-bind="daily.tasks.arena" aria-label="竞技场清票">
+          <label class="daily-main" for="daily_arena">
+            <span class="daily-name">竞技场清票</span>
+            <span class="daily-desc">进入竞技场，按「竞技场清票」页的编队预设与场数上限运行。</span>
+          </label>
+          <span class="daily-move">
+            <button class="move-btn" type="button" data-move="up" data-task="arena" aria-label="上移：竞技场清票">↑</button>
+            <button class="move-btn" type="button" data-move="down" data-task="arena" aria-label="下移：竞技场清票">↓</button>
+          </span>
+          <span class="daily-state" data-task-state="arena">未启用</span>
+        </div>
+        <div class="daily-row" data-task="event">
+          <input type="checkbox" id="daily_event" data-bind="daily.tasks.event" aria-label="阿蒂娜的铁匠之路">
+          <label class="daily-main" for="daily_event">
+            <span class="daily-name">阿蒂娜的铁匠之路（长驻）</span>
+            <span class="daily-desc">打开当前活动并持续挂机；不会自行结束，适合放最后，用「停止」结束。</span>
+          </label>
+          <span class="daily-move">
+            <button class="move-btn" type="button" data-move="up" data-task="event" aria-label="上移：阿蒂娜的铁匠之路">↑</button>
+            <button class="move-btn" type="button" data-move="down" data-task="event" aria-label="下移：阿蒂娜的铁匠之路">↓</button>
+          </span>
+          <span class="daily-state" data-task-state="event">未启用</span>
+        </div>
+      </div>
+      <p class="guide">用任务右侧的 ↑ ↓ 调整执行顺序（自动保存）；只勾选并运行需要的任务；每个任务的详细参数在对应功能页设置。任务之间的返回大厅、弹窗处理由调度器统一完成；停止、失败或遇到长驻任务时，后续任务不会执行，长驻任务建议放最后。尚未连接 ADB 时，只要第一个已勾选任务是「打开本机 BlueStacks」，可直接开始每日任务，由它自动启动并连接 ADB；其他情况仍需先连接 ADB。</p>
+      <div class="runbar" style="margin-top:14px">
+        <span class="status" data-status="daily">待机</span>
+        <button class="btn primary" type="button" data-action="start" data-mode="daily">▶ 开始每日任务</button>
+        <button class="btn" type="button" data-action="pause" data-mode="daily">暂停</button>
+        <button class="btn" type="button" data-action="resume" data-mode="daily">继续</button>
+        <button class="btn danger" type="button" data-action="stop" data-mode="daily">停止</button>
+      </div>
+      <div id="dailySummary" class="daily-summary"></div>
+    </div>
+    <div class="card">
+      <h2>启动与弹窗钩子</h2>
+      <p class="guide">启动任务会唤起模拟器中的游戏并等待自动登录；遇到登录公告会点右上角关闭按钮，主大厅菜单淡出时会轻点空白处显示。每日签到、限时活动等弹窗已预留 <code>PopupHandler</code> 注册钩子（<code>src/game_launcher.py</code>）；未注册时会记录并保存未识别画面，不会猜测点击。默认只勾选「唤醒并进入大厅」，涉及消耗资源的任务需要手动勾选。</p>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="shop">
+    <div class="card">
+      <h2>秘密商店设置<span class="save-state"></span></h2>
+      <div class="form-grid">
+        <label class="field"><span>刷新次数</span><input id="refresh_count" type="number" min="1" step="1" data-bind="shop.refresh_count"></label>
+        <label class="field"><span>使用天空石</span><input id="sky_stone_budget" type="number" min="3" step="3" data-bind="shop.sky_stone_budget"></label>
+        <label class="field"><span>购买完成确认最大次数</span><input type="number" min="1" step="1" data-bind="shop.buy_count"></label>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-bind="shop.natural_refresh"> 仅自然刷新购买（0 天空石 / 15 分钟间隔 / 直到停止）</label>
+        <label class="check"><input type="checkbox" data-bind="shop.friendship_point"> 购买友情点</label>
+        <label class="check"><input type="checkbox" data-bind="shop.play_sound"> 完成提示音</label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>图像匹配阈值<small>70–99</small></h2>
+      <div class="form-grid three">
+        <label class="field"><span>神秘奖牌 %</span><input type="number" min="70" max="99" data-bind="shop.thresholds.mystic_medal"></label>
+        <label class="field"><span>誓约书签 %</span><input type="number" min="70" max="99" data-bind="shop.thresholds.covenant_bookmark"></label>
+        <label class="field"><span>友情点 %</span><input type="number" min="70" max="99" data-bind="shop.thresholds.friendship_point"></label>
+        <label class="field"><span>购买按钮 %</span><input type="number" min="70" max="99" data-bind="shop.thresholds.purchase_button"></label>
+        <label class="field"><span>确认购买按钮 %</span><input type="number" min="70" max="99" data-bind="shop.thresholds.buy_button"></label>
+        <label class="field"><span>刷新按钮 %</span><input type="number" min="70" max="99" data-bind="shop.thresholds.refresh_button"></label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="runbar">
+        <span class="status" data-status="shop">待机</span>
+        <button class="btn primary" type="button" data-action="start" data-mode="shop">▶ 开始</button>
+        <button class="btn" type="button" data-action="pause" data-mode="shop">暂停</button>
+        <button class="btn" type="button" data-action="resume" data-mode="shop">继续</button>
+        <button class="btn danger" type="button" data-action="stop" data-mode="shop">停止</button>
+      </div>
+      <div class="stats" data-stats="shop"><div class="empty">暂无运行数据</div></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="penguin">
+    <div class="card">
+      <h2>企鹅购买设置<span class="save-state"></span></h2>
+      <div class="form-grid">
+        <label class="field"><span>购买周期次数</span><input type="number" min="1" step="1" data-bind="penguin.cycle_count"></label>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-bind="penguin.play_sound"> 完成提示音</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="runbar">
+        <span class="status" data-status="penguin">待机</span>
+        <button class="btn primary" type="button" data-action="start" data-mode="penguin">▶ 企鹅跑开始</button>
+        <button class="btn" type="button" data-action="pause" data-mode="penguin">暂停</button>
+        <button class="btn" type="button" data-action="resume" data-mode="penguin">继续</button>
+        <button class="btn danger" type="button" data-action="stop" data-mode="penguin">停止</button>
+      </div>
+      <div class="stats" data-stats="penguin"><div class="empty">暂无运行数据</div></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="chaos">
+    <div class="card">
+      <h2>英雄招募与探索<span class="save-state"></span></h2>
+      <div id="chaosHost" class="form-grid two"></div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-bind="chaos.cost_fallback"> 费用超限时自动招募替代英雄</label>
+        <label class="check"><input type="checkbox" data-bind="chaos.save_unknown"> 保存未识别事件（用于反馈）</label>
+        <label class="check"><input type="checkbox" data-bind="chaos.buy_future_investment"> 只购买未来投资（每个商店 1 次）</label>
+        <label class="check"><input type="checkbox" data-bind="chaos.play_sound"> 完成提示音</label>
+      </div>
+      <p class="guide">探索初始画面或节点地图开始；使用当前设定的难度。目标完成次数填 1 表示打完一轮完整探索后停止。</p>
+    </div>
+    <div class="card">
+      <div class="runbar">
+        <span class="status" data-status="chaos">待机</span>
+        <label class="field" style="flex:0 0 130px"><span>目标完成</span><input type="number" min="1" step="1" data-bind="chaos.target_clears"></label>
+        <button class="btn primary" type="button" data-action="start" data-mode="chaos">▶ 自动探索开始</button>
+        <button class="btn" type="button" data-action="pause" data-mode="chaos">暂停</button>
+        <button class="btn" type="button" data-action="resume" data-mode="chaos">继续</button>
+        <button class="btn danger" type="button" data-action="stop" data-mode="chaos">停止</button>
+      </div>
+      <div class="stats" data-stats="chaos"><div class="empty">暂无运行数据</div></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="event">
+    <div class="card">
+      <h2>活动设置 · 阿尔蒂娜养成<span class="save-state"></span></h2>
+      <div class="form-grid">
+        <label class="field"><span>背包检查周期（分钟）</span><input type="number" min="0.1" step="0.1" data-bind="event.bag_interval"></label>
+        <label class="field"><span>升级重试出售次数</span><input type="number" min="0" step="1" data-bind="event.upgrade_retry_sell_count"></label>
+        <label class="field"><span>挑战失败后重试升级次数</span><input type="number" min="0" step="1" data-bind="event.challenge_retry_upgrade_count"></label>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-bind="event.auto_fever"> 自动使用狂热按钮（休息时自动等待）</label>
+        <label class="check"><input type="checkbox" data-bind="event.auto_upgrade"> 自动升级（可升级时从左往右）</label>
+        <label class="check"><input type="checkbox" data-bind="event.auto_challenge"> 自动挑战（4 个绿灯时进入）</label>
+        <label class="check"><input type="checkbox" data-bind="event.play_sound"> 完成提示音</label>
+      </div>
+      <p class="guide">检测到背包已满会立即出售，即使未到检查周期；自动升级会先暂停并出售指定次数后再继续检查。重试次数填 0 表示不重试。</p>
+    </div>
+    <div class="card">
+      <div class="runbar">
+        <span class="status" data-status="event">待机</span>
+        <button class="btn primary" type="button" data-action="start" data-mode="event">▶ 活动开始</button>
+        <button class="btn" type="button" data-action="pause" data-mode="event">暂停</button>
+        <button class="btn" type="button" data-action="resume" data-mode="event">继续</button>
+        <button class="btn danger" type="button" data-action="stop" data-mode="event">停止</button>
+      </div>
+      <div class="stats" data-stats="event"><div class="empty">暂无运行数据</div></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="arena">
+    <div class="card">
+      <h2>竞技场清票设置<span class="save-state"></span></h2>
+      <div class="form-grid">
+        <label class="field"><span>编队预设位置</span><input type="number" min="1" max="12" step="1" data-bind="arena.preset_index"></label>
+        <label class="field"><span>最大战斗场数 <span class="hint">0 = 打到票清空</span></span><input type="number" min="0" step="1" data-bind="arena.max_battles"></label>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-bind="arena.friend_flags"> 每日用友情点买 5 张票（每天一次，100 友情点，不用天空石）</label>
+        <label class="check"><input type="checkbox" data-bind="arena.play_sound"> 完成提示音</label>
+      </div>
+      <p class="guide">可以在主大厅或竞技场页面直接开始：机器人会自动从主大厅进入竞技场→NPC 对战→按位置选择编队→开始战斗→开启自动战斗并领取胜利；清完票或达到最大场数后自动返回主大厅。</p>
+    </div>
+    <div class="card">
+      <div class="runbar">
+        <span class="status" data-status="arena">待机</span>
+        <button class="btn primary" type="button" data-action="start" data-mode="arena">▶ 开始清票</button>
+        <button class="btn" type="button" data-action="pause" data-mode="arena">暂停</button>
+        <button class="btn" type="button" data-action="resume" data-mode="arena">继续</button>
+        <button class="btn danger" type="button" data-action="stop" data-mode="arena">停止</button>
+      </div>
+      <div class="stats" data-stats="arena"><div class="empty">暂无运行数据</div></div>
+    </div>
+  </section>
+
+  <section class="card log-card">
+    <div class="log-head">
+      <h2>运行日志</h2>
+      <div class="spacer"></div>
+      <div class="log-tools">
+        <label><input type="checkbox" id="logAuto" checked> 自动滚动</label>
+        <button class="btn" id="clearLogBtn" type="button">清空</button>
+      </div>
+    </div>
+    <div id="logList" class="log-list" role="log" aria-live="polite" aria-label="运行日志"></div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script>
+(() => {
+  const MODES = [
+    ['daily', '每日任务'], ['shop', '秘密商店'], ['penguin', '企鹅'], ['chaos', '自动探索'],
+    ['event', '活动'], ['arena', '竞技场清票']
+  ];
+  const MODE_LABEL = Object.fromEntries(MODES);
+  MODE_LABEL.bluestacks = '打开本机 BlueStacks';
+  const DEFAULT_TASK_ORDER = ['bluestacks', 'wake', 'shop', 'penguin', 'chaos', 'arena', 'event'];
+  const STAT_LABELS = {
+    completed_runs: '已完成', total_refreshes: '刷新次数', successful_refreshes: '刷新成功',
+    mystic_medal_bought: '神秘奖牌', covenant_bookmark_bought: '誓约书签',
+    friendship_point_bought: '友情点', cycles_completed: '完成周期', purchase_attempts: '购买尝试',
+    penguins_bought: '已购企鹅', cleared_rounds: '完成探索', target_clears: '目标次数',
+    failed_rounds: '失败轮次', attempt: '当前轮次', bag_checks: '背包检查', bag_clears: '批量出售',
+    fever_activations: '狂热发动', fever_rest_skips: '休息跳过', upgrades_completed: '升级完成',
+    challenges_started: '挑战次数', next_bag_check_sec: '下次背包检查', battles_started: '开始战斗',
+    battles_finished: '已打场次', battles_won: '胜利', remaining_flags: '剩余票数', max_flags: '最大票数',
+    elapsed_time: '用时（秒）', sky_stone_usage: '天空石消耗'
+  };
+  const SKIP_STATS = new Set(['status', 'reason', 'start_time', 'end_time', 'phase', 'error',
+    'estimated_remaining_seconds', 'estimated_finish_time', 'max_refreshes', 'detail', 'message',
+    'next_bag_check_sec']);
+  const PRIORITY_OPTIONS = [['', '排除'], ['1', '第 1 顺位'], ['2', '第 2 顺位'], ['3', '第 3 顺位'], ['4', '第 4 顺位']];
+
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
+  let currentSession = null;
+  let state = null;
+  let config = null;
+  let activeTab = 'daily';
+  let lastLogId = 0;
+  let devices = [];
+  let saveTimer = null;
+  let pollTimer = null;
+  let sessionEpoch = 0;
+  let busy = false;
+
+  function getPath(obj, path) {
+    return path.split('.').reduce((value, key) => (value == null ? undefined : value[key]), obj);
+  }
+  function setPath(obj, path, value) {
+    const parts = path.split('.');
+    let target = obj;
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (!target[parts[i]] || typeof target[parts[i]] !== 'object') target[parts[i]] = {};
+      target = target[parts[i]];
+    }
+    target[parts[parts.length - 1]] = value;
+  }
+  function showToast(message, kind = 'info') {
+    const el = $('#toast');
+    el.textContent = message;
+    el.className = 'toast show' + (kind === 'error' ? ' error' : '');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => { el.className = 'toast'; }, 3200);
+  }
+  async function api(path, body) {
+    const options = body === undefined ? {} : {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    };
+    const res = await fetch(path, options);
+    let data;
+    try { data = await res.json(); } catch (_) { throw new Error('服务返回格式错误'); }
+    if (!res.ok || data.ok === false) throw new Error(data.error || ('请求失败 HTTP ' + res.status));
+    return data;
+  }
+
+  function populateChaos(catalog) {
+    const host = $('#chaosHost');
+    if (!catalog || !catalog.class_order || !catalog.class_order.length) {
+      host.innerHTML = '<div class="empty">未找到英雄目录</div>';
+      return;
+    }
+    host.innerHTML = '';
+    for (const cid of catalog.class_order) {
+      const info = (catalog.classes || {})[cid] || { label: cid };
+      const heroes = (catalog.heroes || []).filter(h => h.class === cid);
+      const heroField = document.createElement('label');
+      heroField.className = 'field';
+      heroField.innerHTML = '<span></span>';
+      heroField.querySelector('span').textContent = info.label + '英雄';
+      const heroSelect = document.createElement('select');
+      heroSelect.dataset.bind = 'chaos.heroes.' + cid;
+      for (const h of heroes) {
+        const opt = document.createElement('option');
+        opt.value = h.id; opt.textContent = h.label;
+        heroSelect.append(opt);
+      }
+      heroField.append(heroSelect);
+      const prioField = document.createElement('label');
+      prioField.className = 'field';
+      prioField.innerHTML = '<span></span>';
+      prioField.querySelector('span').textContent = info.label + '优先级';
+      const prioSelect = document.createElement('select');
+      prioSelect.dataset.bind = 'chaos.rank_priorities.' + cid;
+      prioSelect.dataset.type = 'priority';
+      for (const [value, label] of PRIORITY_OPTIONS) {
+        const opt = document.createElement('option');
+        opt.value = value; opt.textContent = label;
+        prioSelect.append(opt);
+      }
+      prioField.append(prioSelect);
+      host.append(heroField, prioField);
+    }
+  }
+
+  function renderForms() {
+    if (!config) return;
+    $$('[data-bind]').forEach(el => {
+      const value = getPath(config, el.dataset.bind);
+      if (el.type === 'checkbox') el.checked = !!value;
+      else if (el.dataset.type === 'priority') el.value = value == null ? '' : String(value);
+      else el.value = value == null ? '' : String(value);
+    });
+    renderDevices();
+    renderDailyOrder();
+    syncDailyMoveButtons();
+    syncNaturalRefreshUI();
+  }
+
+  function dailyOrder() {
+    const source = config && config.daily && Array.isArray(config.daily.order) ? config.daily.order : [];
+    const order = [];
+    for (const id of source) {
+      if (DEFAULT_TASK_ORDER.includes(id) && !order.includes(id)) order.push(id);
+    }
+    for (const id of DEFAULT_TASK_ORDER) {
+      if (order.includes(id)) continue;
+      if (id === 'bluestacks') order.unshift(id);
+      else order.push(id);
+    }
+    return order;
+  }
+
+  function canStartWithoutAdb(mode) {
+    if (mode !== 'daily' || !config || !config.daily) return false;
+    const tasks = config.daily.tasks || {};
+    return dailyOrder().find(id => !!tasks[id]) === 'bluestacks';
+  }
+
+  function renderDailyOrder() {
+    const list = $('#dailyTasks');
+    if (!list) return;
+    for (const id of dailyOrder()) {
+      const row = list.querySelector('[data-task="' + id + '"]');
+      if (row) list.append(row);
+    }
+  }
+
+  function syncDailyMoveButtons() {
+    const order = dailyOrder();
+    const running = !!(state && state.runtime && state.runtime.running);
+    $$('#dailyTasks .daily-row').forEach(row => {
+      const index = order.indexOf(row.dataset.task);
+      const up = row.querySelector('[data-move="up"]');
+      const down = row.querySelector('[data-move="down"]');
+      if (up) up.disabled = running || index <= 0;
+      if (down) down.disabled = running || index < 0 || index >= order.length - 1;
+    });
+  }
+
+  function moveDailyTask(task, direction) {
+    if (!config || (state && state.runtime && state.runtime.running)) return;
+    const order = dailyOrder();
+    const index = order.indexOf(task);
+    const target = index + (direction === 'up' ? -1 : 1);
+    if (index < 0 || target < 0 || target >= order.length) return;
+    [order[index], order[target]] = [order[target], order[index]];
+    config.daily = config.daily || {};
+    config.daily.order = order;
+    renderDailyOrder();
+    syncDailyMoveButtons();
+    scheduleSave();
+    if (state) renderRoutine(state.routine);
+  }
+
+  function renderDevices() {
+    const select = $('#device_select');
+    const chosen = (config && config.connection && config.connection.device_id) || '';
+    select.innerHTML = '';
+    const manual = document.createElement('option');
+    manual.value = ''; manual.textContent = '手动输入 IP:端口';
+    select.append(manual);
+    for (const device of devices) {
+      const opt = document.createElement('option');
+      opt.value = device.id;
+      opt.textContent = device.label;
+      select.append(opt);
+    }
+    select.value = devices.some(d => d.id === chosen) ? chosen : '';
+  }
+
+  function syncNaturalRefreshUI() {
+    const natural = !!(config && config.shop && config.shop.natural_refresh);
+    const running = !!(state && state.runtime && state.runtime.running);
+    const refresh = $('#refresh_count');
+    const budget = $('#sky_stone_budget');
+    if (refresh) refresh.disabled = natural || running;
+    if (budget) budget.disabled = natural || running;
+  }
+
+  function renderSessions(sessions) {
+    const host = $('#sessionTabs');
+    const items = sessions || [];
+    const existing = Array.from(host.children);
+    if (existing.length !== items.length || existing.some((btn, i) => btn.dataset.session !== items[i].id)) {
+      host.innerHTML = '';
+      for (const session of items) {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.dataset.session = session.id;
+        btn.setAttribute('role', 'tab');
+        const dot = document.createElement('i'); dot.className = 'dot';
+        const label = document.createElement('span');
+        btn.append(dot, label);
+        btn.addEventListener('click', () => switchSession(session.id));
+        host.append(btn);
+      }
+    }
+    Array.from(host.children).forEach((btn, i) => {
+      const session = items[i];
+      const active = session.id === currentSession;
+      btn.className = 'tab' + (active ? ' active' : '');
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      btn.querySelector('.dot').className = 'dot' + (session.running ? ' run' : (session.connected ? ' on' : ''));
+      btn.querySelector('span').textContent = session.name;
+    });
+  }
+
+  function setActiveTab(tab, persist = true) {
+    if (!MODE_LABEL[tab]) tab = 'daily';
+    activeTab = tab;
+    $$('#modeTabs .tab').forEach(btn => {
+      const active = btn.dataset.tab === tab;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    $$('.panel').forEach(panel => { panel.hidden = panel.dataset.panel !== tab; });
+    if (persist && config) {
+      config.active_tab = tab;
+      scheduleSave();
+    }
+  }
+
+  function renderRuntime(runtime) {
+    if (!runtime) return;
+    const rt = state.runtime = runtime;
+    const head = $('#headStatus');
+    if (rt.running) {
+      head.textContent = MODE_LABEL[rt.mode] + (rt.paused ? ' · 已暂停' : ' · 运行中');
+      head.className = 'status-chip on';
+    } else if (rt.connected) {
+      head.textContent = '已连接 · 待机';
+      head.className = 'status-chip on';
+    } else {
+      head.textContent = '未连接';
+      head.className = 'status-chip';
+    }
+    const pill = $('#connPill');
+    pill.textContent = rt.connected ? ('已连接 ADB' + (rt.device_id ? ' · ' + rt.device_id : '')) : '未连接 ADB';
+    pill.className = 'conn-pill' + (rt.connected ? ' on' : '');
+    $('#scanBtn').disabled = busy || rt.running;
+    $('#connectBtn').disabled = busy || rt.running || rt.connected;
+    $('#disconnectBtn').disabled = busy || rt.running || !rt.connected;
+    $$('[data-bind]').forEach(el => {
+      if (el.closest('.conn-card')) el.disabled = rt.running;
+    });
+    $$('.panel [data-bind]').forEach(el => { el.disabled = rt.running; });
+    $$('.panel select').forEach(el => { el.disabled = rt.running; });
+    syncNaturalRefreshUI();
+    syncDailyMoveButtons();
+    $$('.runbar').forEach(bar => {
+      const panel = bar.closest('.panel');
+      const mode = panel.dataset.panel;
+      const isCurrent = rt.mode === mode;
+      const start = bar.querySelector('[data-action=start]');
+      const stop = bar.querySelector('[data-action=stop]');
+      const pause = bar.querySelector('[data-action=pause]');
+      const resume = bar.querySelector('[data-action=resume]');
+      if (start) start.disabled = busy || rt.running || (!rt.connected && !canStartWithoutAdb(mode));
+      if (stop) stop.disabled = busy || !rt.running || !isCurrent;
+      if (pause) pause.disabled = busy || !rt.running || !isCurrent || rt.paused;
+      if (resume) resume.disabled = busy || !rt.running || !isCurrent || !rt.paused;
+    });
+    $$('[data-status]').forEach(el => {
+      const mode = el.dataset.status;
+      el.innerHTML = '';
+      const b = document.createElement('b');
+      b.textContent = MODE_LABEL[mode] + ' · ';
+      el.append(b, document.createTextNode(rt.mode === mode ? (rt.status || '待机') : (rt.running ? '未运行' : '待机')));
+    });
+  }
+
+  function formatStatValue(key, value) {
+    if (value == null) return '--';
+    if (key === 'elapsed_time' && typeof value === 'number') {
+      const sec = Math.max(0, Math.round(value));
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor(sec % 3600 / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return h + ':' + m + ':' + s;
+    }
+    if (typeof value === 'number') {
+      return Number.isInteger(value) ? String(value) : String(Math.round(value * 10) / 10);
+    }
+    if (typeof value === 'boolean') return value ? '是' : '否';
+    if (typeof value === 'object') return JSON.stringify(value);
+    return String(value);
+  }
+
+  function renderStats(stats, runtime) {
+    const mode = runtime && runtime.mode;
+    const active = runtime && runtime.running;
+    $$('.stats').forEach(host => {
+      const target = host.dataset.stats;
+      host.innerHTML = '';
+      if (target !== mode) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = active ? '另一个任务正在运行' : '暂无运行数据';
+        host.append(empty);
+        return;
+      }
+      const rows = Object.entries(stats || {}).filter(([key, value]) =>
+        !SKIP_STATS.has(key) && (typeof value !== 'object' || value === null) && !key.startsWith('_'));
+      if (!rows.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty'; empty.textContent = '等待第一项数据…';
+        host.append(empty);
+        return;
+      }
+      for (const [key, value] of rows) {
+        const box = document.createElement('div');
+        box.className = 'stat';
+        const k = document.createElement('span'); k.className = 'k';
+        k.textContent = STAT_LABELS[key] || key.replaceAll('_', ' ');
+        const v = document.createElement('span'); v.className = 'v';
+        v.textContent = formatStatValue(key, value);
+        box.append(k, v); host.append(box);
+      }
+    });
+  }
+
+  const TASK_STATE_LABELS = {
+    pending: '待运行', running: '运行中', done: '完成', failed: '失败', skipped: '跳过', stopped: '已停止'
+  };
+
+  function renderRoutine(routine) {
+    const enabled = (config && config.daily && config.daily.tasks) || {};
+    const byId = {};
+    for (const task of (routine && routine.tasks) || []) byId[task.id] = task;
+    $$('[data-task-state]').forEach(el => {
+      const id = el.dataset.taskState;
+      const task = byId[id];
+      let kind = 'off';
+      let label = '未启用';
+      if (task) {
+        kind = task.status || 'pending';
+        label = TASK_STATE_LABELS[kind] || kind;
+        if (kind === 'done' && Number(task.duration) > 0) label += ' · ' + formatStatValue('elapsed_time', task.duration);
+      } else if (enabled[id]) {
+        kind = 'pending'; label = '等待运行';
+      }
+      el.dataset.kind = kind;
+      el.textContent = label;
+    });
+    const host = $('#dailySummary');
+    host.innerHTML = '';
+    if (!routine || !Array.isArray(routine.tasks) || !routine.tasks.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty'; empty.textContent = '勾选任务后点击「开始每日任务」';
+      host.append(empty);
+      return;
+    }
+    const cards = [
+      ['进度', (routine.done || 0) + ' / ' + (routine.total || routine.tasks.length)],
+      ['当前任务', routine.current ? (MODE_LABEL[routine.current] || '唤醒并进入大厅') : '—'],
+      ['总用时', formatStatValue('elapsed_time', routine.elapsed_time || 0)],
+      ['结果', ({running: '运行中', completed: '已完成', failed: '失败', stopped: '已停止'})[routine.status] || routine.status || '—']
+    ];
+    for (const [key, value] of cards) {
+      const box = document.createElement('div'); box.className = 'stat';
+      const k = document.createElement('span'); k.className = 'k'; k.textContent = key;
+      const v = document.createElement('span'); v.className = 'v'; v.textContent = value;
+      box.append(k, v); host.append(box);
+    }
+  }
+
+  function appendLogs(rows) {
+    const box = $('#logList');
+    const auto = $('#logAuto').checked;
+    const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+    for (const row of rows || []) {
+      if (row.id <= lastLogId) continue;
+      lastLogId = Math.max(lastLogId, row.id);
+      const line = document.createElement('div');
+      line.className = 'log-line ' + String(row.level || 'info').toLowerCase();
+      const t = document.createElement('span'); t.className = 't'; t.textContent = row.time;
+      const m = document.createElement('span'); m.className = 'm'; m.textContent = row.message;
+      line.append(t, m); box.append(line);
+    }
+    while (box.children.length > 700) box.firstElementChild.remove();
+    if (auto || nearBottom) box.scrollTop = box.scrollHeight;
+  }
+
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    $$('.save-state').forEach(el => { el.textContent = '保存中…'; });
+    const epoch = sessionEpoch;
+    saveTimer = setTimeout(async () => {
+      saveTimer = null;
+      try {
+        await api('/api/config', { session: currentSession, config });
+        if (epoch === sessionEpoch) $$('.save-state').forEach(el => { el.textContent = '已保存'; });
+      } catch (err) {
+        $$('.save-state').forEach(el => { el.textContent = '保存失败'; });
+        showToast(err.message, 'error');
+      }
+    }, 260);
+  }
+
+  async function flushSave() {
+    if (saveTimer) {
+      clearTimeout(saveTimer); saveTimer = null;
+      await api('/api/config', { session: currentSession, config });
+      $$('.save-state').forEach(el => { el.textContent = '已保存'; });
+    }
+  }
+
+  function handleField(el) {
+    if (!el || !config || !el.dataset.bind) return;
+    let value = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.dataset.type === 'priority') value = value === '' ? null : Number(value);
+    setPath(config, el.dataset.bind, value);
+    if (el.dataset.bind === 'shop.refresh_count' && !config.shop.natural_refresh) {
+      const count = Math.max(0, parseInt(value, 10) || 0);
+      config.shop.sky_stone_budget = String(count * 3);
+      const budget = $('#sky_stone_budget');
+      if (budget) budget.value = config.shop.sky_stone_budget;
+    } else if (el.dataset.bind === 'shop.sky_stone_budget' && !config.shop.natural_refresh) {
+      const budget = Math.max(0, parseInt(value, 10) || 0);
+      config.shop.refresh_count = String(Math.floor(budget / 3));
+      const refresh = $('#refresh_count');
+      if (refresh) refresh.value = config.shop.refresh_count;
+    } else if (el.dataset.bind === 'shop.natural_refresh') {
+      syncNaturalRefreshUI();
+    } else if (el.dataset.bind === 'connection.ip' || el.dataset.bind === 'connection.port') {
+      config.connection.device_id = '';
+      const select = $('#device_select');
+      if (select) select.value = '';
+    }
+    scheduleSave();
+  }
+
+  function applySessionState(data) {
+    state = data;
+    config = data.config;
+    currentSession = data.session;
+    activeTab = config.active_tab || 'daily';
+    populateChaos(data.catalog);
+    renderSessions(data.sessions);
+    renderForms();
+    setActiveTab(activeTab, false);
+    renderRuntime(data.runtime);
+    renderStats(data.stats, data.runtime);
+    renderRoutine(data.routine);
+    lastLogId = 0;
+    $('#logList').innerHTML = '';
+  }
+
+  async function pollOnce(epoch = sessionEpoch) {
+    if (epoch !== sessionEpoch) return;
+    try {
+      const data = await api('/api/poll?session=' + encodeURIComponent(currentSession) + '&after=' + lastLogId);
+      if (epoch !== sessionEpoch) return;
+      renderRuntime(data.runtime);
+      renderStats(data.stats, data.runtime);
+      renderRoutine(data.routine);
+      renderSessions(data.sessions);
+      appendLogs(data.logs);
+    } catch (err) {
+      showToast('连接服务失败：' + err.message, 'error');
+    } finally {
+      if (epoch === sessionEpoch) {
+        clearTimeout(pollTimer);
+        pollTimer = setTimeout(() => pollOnce(epoch), 800);
+      }
+    }
+  }
+
+  async function boot() {
+    try {
+      const data = await api('/api/state');
+      applySessionState(data);
+      const epoch = sessionEpoch;
+      await pollOnce(epoch);
+    } catch (err) {
+      $('#logList').textContent = '无法连接 EAB 服务：' + err.message;
+      showToast('无法连接 EAB 服务：' + err.message, 'error');
+    }
+  }
+
+  async function switchSession(id) {
+    if (id === currentSession) return;
+    try {
+      await flushSave();
+      const data = await api('/api/select_session', { session: id });
+      sessionEpoch++;
+      clearTimeout(pollTimer);
+      clearTimeout(saveTimer); saveTimer = null;
+      applySessionState(data);
+      const epoch = sessionEpoch;
+      await pollOnce(epoch);
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  }
+
+  async function scanDevices() {
+    if (busy) return;
+    busy = true;
+    const btn = $('#scanBtn');
+    const old = btn.textContent;
+    btn.textContent = '搜索中…';
+    renderRuntime(state.runtime);
+    try {
+      const data = await api('/api/action', { session: currentSession, action: 'scan' });
+      devices = data.devices || [];
+      renderDevices();
+      showToast(devices.length ? ('发现 ' + devices.length + ' 个设备') : '未发现设备');
+    } catch (err) {
+      showToast(err.message, 'error');
+    } finally {
+      busy = false;
+      btn.textContent = old;
+      renderRuntime(state.runtime);
+    }
+  }
+
+  async function runAction(action, extra = {}) {
+    if (busy) return;
+    busy = true;
+    renderRuntime(state.runtime);
+    try {
+      if (action === 'start' || action === 'connect') await flushSave();
+      const data = await api('/api/action', { session: currentSession, action, ...extra });
+      if (data.devices) devices = data.devices;
+      if (data.runtime) {
+        renderRuntime(data.runtime);
+        renderStats(data.stats, data.runtime);
+      }
+      if (data.sessions) renderSessions(data.sessions);
+      if (data.config) {
+        // Server may normalize connection fields; keep local edits otherwise.
+        if (action === 'connect') { config.connection.device_id = data.config.connection.device_id || ''; renderDevices(); }
+      }
+      if (action === 'start') showToast('已开始：' + MODE_LABEL[extra.mode]);
+      if (action === 'stop') showToast('已请求停止');
+    } catch (err) {
+      showToast(err.message, 'error');
+      try {
+        const data = await api('/api/state?session=' + encodeURIComponent(currentSession));
+        renderRuntime(data.runtime); renderStats(data.stats, data.runtime);
+        renderSessions(data.sessions);
+      } catch (_) { /* ignore refresh error */ }
+    } finally {
+      busy = false;
+      renderRuntime(state.runtime);
+    }
+  }
+
+  async function clearLogs() {
+    try {
+      await api('/api/action', { session: currentSession, action: 'clear_logs' });
+      $('#logList').innerHTML = '';
+      lastLogId = 0;
+    } catch (err) { showToast(err.message, 'error'); }
+  }
+
+  function bind() {
+    $('#sessionTabs').addEventListener('click', () => {});
+    $$('#modeTabs .tab').forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
+    document.addEventListener('input', e => {
+      const el = e.target.closest('[data-bind]');
+      if (!el || el.matches('select,[type=checkbox]')) return;
+      handleField(el);
+    });
+    document.addEventListener('change', e => {
+      const el = e.target.closest('[data-bind]');
+      if (!el) return;
+      if (el === $('#device_select')) {
+        const selected = el.value || '';
+        config.connection.device_id = selected;
+        if (selected.includes(':')) {
+          const idx = selected.lastIndexOf(':');
+          config.connection.ip = selected.slice(0, idx);
+          config.connection.port = selected.slice(idx + 1);
+          const ip = $('#conn_ip'), port = $('#conn_port');
+          if (ip) ip.value = config.connection.ip;
+          if (port) port.value = config.connection.port;
+        }
+        scheduleSave();
+        return;
+      }
+      if (!el.matches('select,[type=checkbox]')) return;
+      handleField(el);
+    });
+    $('#scanBtn').addEventListener('click', scanDevices);
+    $('#connectBtn').addEventListener('click', () => runAction('connect', { device_id: (config.connection.device_id || '') }));
+    $('#disconnectBtn').addEventListener('click', () => runAction('disconnect'));
+    $('#clearLogBtn').addEventListener('click', clearLogs);
+    document.addEventListener('click', e => {
+      const move = e.target.closest('[data-move]');
+      if (!move) return;
+      e.preventDefault();
+      moveDailyTask(move.dataset.task, move.dataset.move);
+    });
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn || btn.closest('.conn-card')) return;
+      const action = btn.dataset.action;
+      const mode = btn.dataset.mode;
+      if (action === 'start') runAction('start', { mode });
+      else runAction(action);
+    });
+  }
+
+  bind();
+  boot();
+})();
+</script>
+</body>
+</html>

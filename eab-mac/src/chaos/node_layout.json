@@ -1,0 +1,5909 @@
+{
+  "reference_size": [
+    1280,
+    720
+  ],
+  "timeout_seconds": 30,
+  "poll_seconds": 0.5,
+  "stable_frames": 2,
+  "initial_stall_seconds": 12,
+  "battle_timeout_seconds": 300,
+  "battle_stall_seconds": 90,
+  "progress_difference": 8,
+  "priority": [
+    "rest",
+    "battle",
+    "elite",
+    "shop",
+    "supply",
+    "event"
+  ],
+  "supported_nodes": [
+    "rest",
+    "battle",
+    "elite",
+    "boss",
+    "supply",
+    "shop",
+    "event"
+  ],
+  "markers": {
+    "recruit_title_legacy": {
+      "file": "images/chaos/node_progression/raw/event_recruit_reward_live.png",
+      "crop": [
+        595,
+        458,
+        95,
+        40
+      ],
+      "region": [
+        575,
+        445,
+        135,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055
+    },
+    "recruit_card_frame": {
+      "file": "images/chaos/node_progression/raw/event_recruit_reward_live.png",
+      "crop": [
+        514,
+        114,
+        252,
+        426
+      ],
+      "region": [
+        514,
+        114,
+        252,
+        426
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09,
+      "exclude": [
+        [
+          14,
+          14,
+          224,
+          398
+        ]
+      ]
+    },
+    "ticket_class_knight": {
+      "file": "images/chaos/hero_selection/raw/Screenshot_2026.09.24_10.44.15.754.png",
+      "crop": [
+        180,
+        180,
+        80,
+        80
+      ],
+      "region": [
+        585,
+        145,
+        115,
+        110
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.15,
+      "match_scales": [
+        0.9,
+        0.95,
+        1,
+        1.05
+      ]
+    },
+    "ticket_class_warrior": {
+      "file": "images/chaos/hero_selection/raw/Screenshot_2026.09.24_10.44.15.754.png",
+      "crop": [
+        460,
+        180,
+        80,
+        80
+      ],
+      "region": [
+        585,
+        145,
+        115,
+        110
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.15,
+      "match_scales": [
+        0.9,
+        0.95,
+        1,
+        1.05
+      ]
+    },
+    "ticket_class_thief": {
+      "file": "images/chaos/hero_selection/raw/Screenshot_2026.09.24_10.44.15.754.png",
+      "crop": [
+        1020,
+        180,
+        80,
+        80
+      ],
+      "region": [
+        585,
+        145,
+        115,
+        110
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.15,
+      "match_scales": [
+        0.9,
+        0.95,
+        1,
+        1.05
+      ]
+    },
+    "ticket_class_soul_weaver": {
+      "file": "images/chaos/hero_selection/raw/Screenshot_2026.09.24_10.44.15.754.png",
+      "crop": [
+        740,
+        180,
+        80,
+        80
+      ],
+      "region": [
+        585,
+        145,
+        115,
+        110
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.15,
+      "match_scales": [
+        0.9,
+        0.95,
+        1,
+        1.05
+      ]
+    },
+    "ticket_class_ranger": {
+      "file": "images/chaos/node_progression/raw/event_recruit_reward_live.png",
+      "crop": [
+        600,
+        160,
+        80,
+        80
+      ],
+      "region": [
+        585,
+        145,
+        115,
+        110
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.15,
+      "match_scales": [
+        0.9,
+        0.95,
+        1,
+        1.05
+      ]
+    },
+    "ticket_class_mage": {
+      "file": "images/chaos/node_progression/templates/recruitment/mage_filter_symbol.png",
+      "region": [
+        585,
+        145,
+        115,
+        110
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.15,
+      "match_scales": [
+        2.25,
+        2.375,
+        2.5,
+        2.625
+      ]
+    },
+    "recruit_skip_confirm_frame": {
+      "file": "images/chaos/node_progression/raw/recruit_skip_confirm_local_live.png",
+      "crop": [
+        649,
+        430,
+        198,
+        60
+      ],
+      "region": [
+        635,
+        415,
+        225,
+        90
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "exclude": [
+        [
+          15,
+          10,
+          168,
+          40
+        ]
+      ]
+    },
+    "recruit_skip_cancel_frame": {
+      "file": "images/chaos/node_progression/raw/recruit_skip_confirm_local_live.png",
+      "crop": [
+        434,
+        430,
+        198,
+        60
+      ],
+      "region": [
+        420,
+        415,
+        225,
+        90
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "exclude": [
+        [
+          15,
+          10,
+          168,
+          40
+        ]
+      ]
+    },
+    "supply_first_disabled": {
+      "file": "images/chaos/node_progression/raw/supply_done_live.png",
+      "crop": [
+        905,
+        258,
+        330,
+        94
+      ],
+      "region": [
+        905,
+        258,
+        330,
+        94
+      ],
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "supply_chest_closed": {
+      "file": "images/chaos/node_progression/raw/supply_menu_local_live.png",
+      "crop": [
+        590,
+        515,
+        120,
+        35
+      ],
+      "region": [
+        575,
+        505,
+        155,
+        60
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055
+    },
+    "supply_chest_open": {
+      "file": "images/chaos/node_progression/raw/supply_done_live.png",
+      "crop": [
+        590,
+        515,
+        120,
+        35
+      ],
+      "region": [
+        575,
+        505,
+        155,
+        60
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055
+    },
+    "supply_menu_first": {
+      "file": "images/chaos/node_progression/raw/supply_menu_local_live.png",
+      "crop": [
+        905,
+        258,
+        330,
+        94
+      ],
+      "region": [
+        905,
+        258,
+        330,
+        94
+      ],
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "supply_option_disabled": {
+      "file": "images/chaos/node_progression/raw/supply_done_live.png",
+      "crop": [
+        905,
+        368,
+        330,
+        94
+      ],
+      "region": [
+        905,
+        368,
+        330,
+        94
+      ],
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "rest_static_left": {
+      "file": "images/chaos/node_progression/raw/rest_menu_local_live.png",
+      "crop": [
+        250,
+        235,
+        90,
+        65
+      ],
+      "region": [
+        250,
+        235,
+        90,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "rest_static_roof": {
+      "file": "images/chaos/node_progression/raw/rest_menu_local_live.png",
+      "crop": [
+        700,
+        230,
+        80,
+        50
+      ],
+      "region": [
+        700,
+        230,
+        80,
+        50
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "rest_option_disabled": {
+      "file": "images/chaos/node_progression/raw/rest_completed_live.png",
+      "crop": [
+        905,
+        148,
+        330,
+        94
+      ],
+      "region": [
+        905,
+        148,
+        330,
+        94
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09,
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ]
+    },
+    "rest_option_2": {
+      "file": "images/chaos/node_progression/raw/rest_menu_local_live.png",
+      "crop": [
+        905,
+        258,
+        330,
+        94
+      ],
+      "region": [
+        905,
+        258,
+        330,
+        94
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09,
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ]
+    },
+    "rest_option_3": {
+      "file": "images/chaos/node_progression/raw/rest_menu_local_live.png",
+      "crop": [
+        905,
+        368,
+        330,
+        94
+      ],
+      "region": [
+        905,
+        368,
+        330,
+        94
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09,
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ]
+    },
+    "rest_option_4": {
+      "file": "images/chaos/node_progression/raw/rest_menu_local_live.png",
+      "crop": [
+        905,
+        478,
+        330,
+        94
+      ],
+      "region": [
+        905,
+        478,
+        330,
+        94
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09,
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ]
+    },
+    "entry_action": {
+      "file": "images/chaos/hero_selection/templates/controls/entry_action.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "region": [
+        900,
+        600,
+        380,
+        120
+      ],
+      "exclude": [
+        [
+          30,
+          8,
+          276,
+          56
+        ]
+      ]
+    },
+    "entry_symbol": {
+      "file": "images/chaos/hero_selection/templates/controls/entry_symbol.png",
+      "region": [
+        950,
+        480,
+        90,
+        80
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "setup_manage_symbol": {
+      "file": "images/chaos/hero_selection/templates/controls/setup_manage_symbol.png",
+      "region": [
+        42,
+        616,
+        66,
+        56
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055
+    },
+    "setup_cp_symbol": {
+      "file": "images/chaos/hero_selection/templates/controls/setup_cp_symbol.png",
+      "region": [
+        208,
+        618,
+        48,
+        48
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055
+    },
+    "detail_symbol": {
+      "file": "images/chaos/hero_selection/templates/controls/detail_symbol.png",
+      "region": [
+        1200,
+        85,
+        70,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "continue_frame": {
+      "file": "images/chaos/hero_selection/templates/controls/continue_frame.png",
+      "region": [
+        460,
+        615,
+        360,
+        90
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09,
+      "exclude": [
+        [
+          30,
+          8,
+          274,
+          52
+        ]
+      ]
+    },
+    "level_frame": {
+      "file": "images/chaos/hero_selection/templates/controls/level_frame.png",
+      "region": [
+        382,
+        168,
+        518,
+        263
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09,
+      "exclude": [
+        [
+          140,
+          45,
+          240,
+          140
+        ]
+      ]
+    },
+    "action_frame": {
+      "file": "images/chaos/hero_selection/templates/controls/exploration_action.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "region": [
+        930,
+        620,
+        320,
+        80
+      ],
+      "exclude": [
+        [
+          18,
+          6,
+          264,
+          52
+        ]
+      ]
+    },
+    "enter": {
+      "file": "images/chaos/hero_selection/templates/controls/exploration_action.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "region": [
+        930,
+        620,
+        320,
+        80
+      ],
+      "exclude": [
+        [
+          18,
+          6,
+          264,
+          52
+        ]
+      ]
+    },
+    "enter_node": {
+      "file": "images/chaos/raw/enter_node_button.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "region": [
+        930,
+        620,
+        320,
+        80
+      ]
+    },
+    "battle_start": {
+      "file": "images/chaos/raw/battle_start_button.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "region": [
+        930,
+        620,
+        320,
+        80
+      ]
+    },
+    "continue": {
+      "file": "images/chaos/raw/continew_button.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "region": [
+        480,
+        620,
+        330,
+        80
+      ],
+      "crop": [
+        43,
+        0,
+        75,
+        27
+      ]
+    },
+    "leave": {
+      "file": "images/chaos/raw/leave_button.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "region": [
+        930,
+        620,
+        320,
+        80
+      ]
+    },
+    "map_footer": {
+      "file": "images/chaos/node_progression/raw/map_first_battle_live.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "crop": [
+        316,
+        642,
+        42,
+        39
+      ],
+      "region": [
+        308,
+        634,
+        58,
+        55
+      ]
+    },
+    "arrow": {
+      "file": "images/chaos/node_progression/raw/map_first_battle_live.png",
+      "threshold": 0.9,
+      "max_color_error": 0.18,
+      "crop": [
+        221,
+        282,
+        23,
+        23
+      ],
+      "region": [
+        0,
+        50,
+        1280,
+        550
+      ]
+    },
+    "detail_battle": {
+      "file": "images/chaos/node_progression/raw/battle_detail_live.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "crop": [
+        1210,
+        96,
+        45,
+        40
+      ],
+      "region": [
+        1200,
+        85,
+        70,
+        65
+      ]
+    },
+    "detail_rest": {
+      "file": "images/chaos/node_progression/raw/rest_menu_local_live.png",
+      "crop": [
+        905,
+        148,
+        330,
+        94
+      ],
+      "region": [
+        905,
+        148,
+        330,
+        94
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ]
+    },
+    "rest_done": {
+      "file": "images/chaos/node_progression/raw/rest_completed_live.png",
+      "threshold": 0.85,
+      "max_color_error": 0.12,
+      "crop": [
+        1170,
+        172,
+        43,
+        42
+      ],
+      "region": [
+        1140,
+        140,
+        110,
+        100
+      ]
+    },
+    "rank_title": {
+      "file": "images/chaos/node_progression/raw/rest_rank_menu_live.png",
+      "crop": [
+        0,
+        65,
+        322,
+        540
+      ],
+      "region": [
+        0,
+        65,
+        322,
+        540
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09,
+      "exclude": [
+        [
+          12,
+          12,
+          298,
+          516
+        ]
+      ]
+    },
+    "wukong": {
+      "file": "images/chaos/node_progression/raw/rest_rank_menu_live.png",
+      "threshold": 0.85,
+      "max_color_error": 0.15,
+      "crop": [
+        397,
+        413,
+        96,
+        27
+      ],
+      "region": [
+        345,
+        75,
+        300,
+        510
+      ]
+    },
+    "jenua": {
+      "file": "images/chaos/node_progression/raw/rest_rank_menu_live.png",
+      "threshold": 0.85,
+      "max_color_error": 0.15,
+      "crop": [
+        397,
+        308,
+        64,
+        27
+      ],
+      "region": [
+        345,
+        75,
+        300,
+        510
+      ]
+    },
+    "shadow_rose": {
+      "file": "images/chaos/node_progression/raw/rest_rank_menu_live.png",
+      "threshold": 0.85,
+      "max_color_error": 0.15,
+      "crop": [
+        397,
+        98,
+        120,
+        27
+      ],
+      "region": [
+        345,
+        75,
+        300,
+        510
+      ]
+    },
+    "rose": {
+      "file": "images/chaos/node_progression/raw/rest_rank_menu_live.png",
+      "threshold": 0.85,
+      "max_color_error": 0.15,
+      "crop": [
+        397,
+        98,
+        120,
+        27
+      ],
+      "region": [
+        345,
+        75,
+        300,
+        510
+      ]
+    },
+    "destina": {
+      "file": "images/chaos/node_progression/raw/rest_rank_menu_live.png",
+      "threshold": 0.85,
+      "max_color_error": 0.15,
+      "crop": [
+        397,
+        203,
+        90,
+        27
+      ],
+      "region": [
+        345,
+        75,
+        300,
+        510
+      ]
+    },
+    "savior_adin": {
+      "file": "images/chaos/hero_selection/raw/thief_Savior_Adin_selected.png",
+      "crop": [
+        140,
+        82,
+        85,
+        25
+      ],
+      "region": [
+        345,
+        75,
+        300,
+        510
+      ],
+      "threshold": 0.78,
+      "max_color_error": 0.15
+    },
+    "adin": {
+      "file": "images/chaos/hero_selection/raw/thief_Savior_Adin_selected.png",
+      "crop": [
+        140,
+        82,
+        85,
+        25
+      ],
+      "region": [
+        345,
+        75,
+        300,
+        510
+      ],
+      "threshold": 0.78,
+      "max_color_error": 0.15
+    },
+    "rhianna_luciella": {
+      "file": "images/chaos/node_progression/raw/rest_rank_menu_live2.png",
+      "threshold": 0.85,
+      "max_color_error": 0.15,
+      "crop": [
+        397,
+        203,
+        140,
+        27
+      ],
+      "region": [
+        345,
+        75,
+        300,
+        510
+      ]
+    },
+    "rhianna": {
+      "file": "images/chaos/node_progression/raw/rest_rank_menu_live2.png",
+      "threshold": 0.85,
+      "max_color_error": 0.15,
+      "crop": [
+        397,
+        203,
+        140,
+        27
+      ],
+      "region": [
+        345,
+        75,
+        300,
+        510
+      ]
+    },
+    "lisette": {
+      "file": "images/chaos/node_progression/raw/rest_rank_menu_live2.png",
+      "threshold": 0.85,
+      "max_color_error": 0.15,
+      "crop": [
+        397,
+        308,
+        64,
+        27
+      ],
+      "region": [
+        345,
+        75,
+        300,
+        510
+      ]
+    },
+    "wukong_selected": {
+      "file": "images/chaos/node_progression/raw/rest_wukong_selected_live.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "crop": [
+        135,
+        82,
+        96,
+        25
+      ],
+      "region": [
+        80,
+        74,
+        210,
+        39
+      ]
+    },
+    "rank_button": {
+      "file": "images/chaos/hero_selection/templates/controls/exploration_action.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "region": [
+        930,
+        620,
+        320,
+        80
+      ],
+      "exclude": [
+        [
+          18,
+          6,
+          264,
+          52
+        ]
+      ]
+    },
+    "levelup": {
+      "file": "images/chaos/hero_selection/templates/controls/level_frame.png",
+      "region": [
+        382,
+        168,
+        518,
+        263
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09,
+      "exclude": [
+        [
+          140,
+          45,
+          240,
+          140
+        ]
+      ]
+    },
+    "level_close": {
+      "file": "images/chaos/node_progression/raw/battle/victory_levelup_arrow_live.png",
+      "threshold": 0.85,
+      "max_color_error": 0.1,
+      "crop": [
+        626,
+        658,
+        28,
+        23
+      ],
+      "region": [
+        590,
+        635,
+        100,
+        65
+      ]
+    },
+    "victory": {
+      "file": "images/chaos/node_progression/raw/battle/victory_live.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "crop": [
+        510,
+        22,
+        290,
+        66
+      ],
+      "region": [
+        450,
+        0,
+        400,
+        110
+      ]
+    },
+    "battle_ui": {
+      "file": "images/chaos/node_progression/raw/battle/auto_off_live.png",
+      "threshold": 0.9,
+      "max_color_error": 0.3,
+      "crop": [
+        1228,
+        16,
+        29,
+        35
+      ],
+      "region": [
+        1215,
+        0,
+        65,
+        75
+      ]
+    },
+    "auto_controls": {
+      "file": "images/chaos/node_progression/raw/battle/auto_started_live.png",
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "crop": [
+        983,
+        627,
+        44,
+        43
+      ],
+      "region": [
+        970,
+        610,
+        75,
+        80
+      ]
+    },
+    "auto": {
+      "file": "images/chaos/node_progression/templates/battle/battle_auto_button.png",
+      "threshold": 0.9,
+      "max_color_error": 0.12,
+      "region": [
+        1095,
+        0,
+        70,
+        65
+      ]
+    },
+    "story_replay": {
+      "file": "images/chaos/node_progression/raw/story/Screenshot_2026.09.24_13.49.22.466.png",
+      "crop": [
+        978,
+        18,
+        45,
+        42
+      ],
+      "region": [
+        968,
+        10,
+        65,
+        58
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.07
+    },
+    "story_history": {
+      "file": "images/chaos/node_progression/raw/story/Screenshot_2026.09.24_13.49.22.466.png",
+      "crop": [
+        1045,
+        19,
+        38,
+        39
+      ],
+      "region": [
+        1035,
+        9,
+        58,
+        59
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.4
+    },
+    "skip": {
+      "file": "images/chaos/node_progression/raw/story/Screenshot_2026.09.24_13.49.22.466.png",
+      "crop": [
+        1236,
+        23,
+        20,
+        30
+      ],
+      "region": [
+        1228,
+        12,
+        40,
+        48
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.4
+    },
+    "story_confirm": {
+      "file": "images/chaos/node_progression/raw/recruit_skip_confirm_local_live.png",
+      "crop": [
+        649,
+        430,
+        198,
+        60
+      ],
+      "region": [
+        635,
+        415,
+        225,
+        90
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "exclude": [
+        [
+          15,
+          10,
+          168,
+          40
+        ]
+      ]
+    },
+    "story_cancel": {
+      "file": "images/chaos/node_progression/raw/recruit_skip_confirm_local_live.png",
+      "crop": [
+        434,
+        430,
+        198,
+        60
+      ],
+      "region": [
+        420,
+        415,
+        225,
+        90
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "exclude": [
+        [
+          15,
+          10,
+          168,
+          40
+        ]
+      ]
+    },
+    "node_rest": {
+      "file": "images/chaos/node_progression/templates/nodes/rest_node.png",
+      "threshold": 0.9,
+      "max_color_error": 0.08,
+      "region": [
+        0,
+        60,
+        1280,
+        560
+      ]
+    },
+    "node_battle": {
+      "file": "images/chaos/node_progression/templates/nodes/battle_node.png",
+      "threshold": 0.9,
+      "max_color_error": 0.08,
+      "region": [
+        0,
+        60,
+        1280,
+        560
+      ]
+    },
+    "node_elite": {
+      "file": "images/chaos/node_progression/templates/nodes/battle_elite_node.png",
+      "threshold": 0.9,
+      "max_color_error": 0.08,
+      "region": [
+        0,
+        60,
+        1280,
+        560
+      ]
+    },
+    "node_shop": {
+      "file": "images/chaos/node_progression/templates/nodes/shop_node.png",
+      "threshold": 0.9,
+      "max_color_error": 0.08,
+      "region": [
+        0,
+        60,
+        1280,
+        560
+      ]
+    },
+    "node_supply": {
+      "file": "images/chaos/node_progression/templates/nodes/supply_node.png",
+      "threshold": 0.9,
+      "max_color_error": 0.08,
+      "region": [
+        0,
+        60,
+        1280,
+        560
+      ]
+    },
+    "node_event": {
+      "file": "images/chaos/node_progression/templates/nodes/random_event_node.png",
+      "threshold": 0.9,
+      "max_color_error": 0.08,
+      "region": [
+        0,
+        60,
+        1280,
+        560
+      ]
+    },
+    "node_boss": {
+      "file": "images/chaos/node_progression/templates/nodes/boss_node.png",
+      "threshold": 0.9,
+      "max_color_error": 0.08,
+      "region": [
+        0,
+        60,
+        1280,
+        560
+      ]
+    },
+    "jenua_selected": {
+      "file": "images/chaos/hero_selection/raw/thief_jenua_full_selected.png",
+      "crop": [
+        125,
+        82,
+        117,
+        25
+      ],
+      "region": [
+        80,
+        75,
+        225,
+        40
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.07
+    },
+    "shadow_rose_selected": {
+      "file": "images/chaos/hero_selection/raw/knight_hero_selected_menu.png",
+      "crop": [
+        125,
+        82,
+        117,
+        25
+      ],
+      "region": [
+        80,
+        75,
+        225,
+        40
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.07
+    },
+    "rose_selected": {
+      "file": "images/chaos/hero_selection/raw/knight_hero_selected_menu.png",
+      "crop": [
+        125,
+        82,
+        117,
+        25
+      ],
+      "region": [
+        80,
+        75,
+        225,
+        40
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.07
+    },
+    "destina_selected": {
+      "file": "images/chaos/hero_selection/raw/soul_weaver_destina_full_selected.png",
+      "crop": [
+        125,
+        82,
+        117,
+        25
+      ],
+      "region": [
+        80,
+        75,
+        225,
+        40
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.07
+    },
+    "savior_adin_selected": {
+      "file": "images/chaos/hero_selection/raw/thief_Savior_Adin_selected.png",
+      "crop": [
+        125,
+        82,
+        117,
+        25
+      ],
+      "region": [
+        80,
+        75,
+        225,
+        40
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.07
+    },
+    "adin_selected": {
+      "file": "images/chaos/hero_selection/raw/thief_Savior_Adin_selected.png",
+      "crop": [
+        125,
+        82,
+        117,
+        25
+      ],
+      "region": [
+        80,
+        75,
+        225,
+        40
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.07
+    },
+    "rhianna_luciella_selected": {
+      "file": "images/chaos/hero_selection/raw/thief_Rhianna and Luciella_selected.png",
+      "crop": [
+        120,
+        82,
+        128,
+        25
+      ],
+      "region": [
+        80,
+        75,
+        225,
+        40
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.1
+    },
+    "rhianna_selected": {
+      "file": "images/chaos/hero_selection/raw/thief_Rhianna and Luciella_selected.png",
+      "crop": [
+        120,
+        82,
+        128,
+        25
+      ],
+      "region": [
+        80,
+        75,
+        225,
+        40
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.1
+    },
+    "lisette_selected": {
+      "file": "images/chaos/hero_selection/raw/soul_weaver_Lisette_selected.png",
+      "crop": [
+        125,
+        82,
+        117,
+        25
+      ],
+      "region": [
+        80,
+        75,
+        225,
+        40
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.1
+    },
+    "rest_detail": {
+      "file": "images/chaos/node_progression/raw/rest_detail_live.png",
+      "crop": [
+        1210,
+        96,
+        45,
+        40
+      ],
+      "region": [
+        1200,
+        85,
+        70,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055
+    },
+    "supply_detail": {
+      "file": "images/chaos/node_progression/raw/supply_detail_live.png",
+      "crop": [
+        1210,
+        96,
+        45,
+        40
+      ],
+      "region": [
+        1200,
+        85,
+        70,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06
+    },
+    "supply_loot": {
+      "file": "images/chaos/node_progression/raw/supply_menu_local_live.png",
+      "crop": [
+        905,
+        368,
+        330,
+        94
+      ],
+      "region": [
+        905,
+        368,
+        330,
+        94
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ]
+    },
+    "supply_done": {
+      "file": "images/chaos/raw/Screenshot_2026.09.24_09.29.50.037.png",
+      "crop": [
+        1174,
+        396,
+        40,
+        42
+      ],
+      "region": [
+        1140,
+        365,
+        100,
+        100
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.12
+    },
+    "loot_reroll": {
+      "file": "images/chaos/node_progression/raw/loot_cards_live.png",
+      "crop": [
+        203,
+        539,
+        28,
+        32
+      ],
+      "region": [
+        180,
+        530,
+        930,
+        55
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06
+    },
+    "loot_button": {
+      "file": "images/chaos/node_progression/raw/loot_selected_live.png",
+      "crop": [
+        473,
+        626,
+        334,
+        70
+      ],
+      "region": [
+        460,
+        615,
+        360,
+        90
+      ],
+      "threshold": 0.88,
+      "max_color_error": 0.08,
+      "exclude": [
+        [
+          28,
+          8,
+          278,
+          54
+        ]
+      ]
+    },
+    "loot_button_dim": {
+      "file": "images/chaos/node_progression/raw/loot_cards_live.png",
+      "crop": [
+        473,
+        626,
+        334,
+        70
+      ],
+      "region": [
+        460,
+        615,
+        360,
+        90
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06,
+      "exclude": [
+        [
+          28,
+          8,
+          278,
+          54
+        ]
+      ]
+    },
+    "loot_selected_edge": {
+      "file": "images/chaos/node_progression/raw/loot_selected_live.png",
+      "crop": [
+        185,
+        285,
+        27,
+        119
+      ],
+      "region": [
+        175,
+        275,
+        920,
+        145
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.12
+    },
+    "shop_npc": {
+      "file": "images/chaos/node_progression/raw/shop/shop_full.png",
+      "crop": [
+        70,
+        194,
+        180,
+        133
+      ],
+      "region": [
+        0,
+        120,
+        350,
+        250
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "shop_exit": {
+      "file": "images/chaos/node_progression/raw/shop/shop_full.png",
+      "crop": [
+        1057,
+        646,
+        60,
+        27
+      ],
+      "region": [
+        930,
+        620,
+        320,
+        80
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06
+    },
+    "unclaimed_dialog": {
+      "file": "images/chaos/raw/Screenshot_2026.09.24_10.25.40.237.png",
+      "crop": [
+        453,
+        300,
+        377,
+        47
+      ],
+      "region": [
+        410,
+        280,
+        450,
+        85
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06
+    },
+    "arrow_boss": {
+      "file": "images/chaos/node_progression/raw/boss_map_live.png",
+      "crop": [
+        928,
+        280,
+        23,
+        23
+      ],
+      "region": [
+        0,
+        50,
+        1280,
+        550
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.18
+    },
+    "elite_detail": {
+      "file": "images/chaos/node_progression/raw/elite_detail_live.png",
+      "crop": [
+        1210,
+        96,
+        45,
+        40
+      ],
+      "region": [
+        1200,
+        85,
+        70,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06
+    },
+    "boss_detail": {
+      "file": "images/chaos/node_progression/raw/boss_detail_live.png",
+      "crop": [
+        1210,
+        96,
+        45,
+        40
+      ],
+      "region": [
+        1200,
+        85,
+        70,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06
+    },
+    "event_detail": {
+      "file": "images/chaos/node_progression/raw/event_detail_live.png",
+      "crop": [
+        1210,
+        96,
+        45,
+        40
+      ],
+      "region": [
+        1200,
+        85,
+        70,
+        65
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_magic_circle": {
+      "file": "images/chaos/node_progression/raw/event_magic_circle_live.png",
+      "crop": [
+        359,
+        472,
+        564,
+        29
+      ],
+      "region": [
+        340,
+        457,
+        600,
+        60
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_magic_safe": {
+      "file": "images/chaos/node_progression/raw/event_magic_circle_live.png",
+      "crop": [
+        128,
+        582,
+        271,
+        103
+      ],
+      "region": [
+        100,
+        565,
+        315,
+        130
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_magic_result": {
+      "file": "images/chaos/node_progression/raw/event_magic_result_live.png",
+      "crop": [
+        277,
+        459,
+        733,
+        48
+      ],
+      "region": [
+        260,
+        445,
+        765,
+        80
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_mushroom": {
+      "file": "images/chaos/node_progression/raw/event_mushroom_live.png",
+      "crop": [
+        276,
+        465,
+        733,
+        45
+      ],
+      "region": [
+        260,
+        450,
+        765,
+        75
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_loot_close": {
+      "file": "images/chaos/node_progression/raw/event_loot_popup_local_live.png",
+      "crop": [
+        584,
+        684,
+        20,
+        20
+      ],
+      "region": [
+        550,
+        665,
+        180,
+        50
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_mushroom_result": {
+      "file": "images/chaos/node_progression/raw/event_mushroom_result_live.png",
+      "crop": [
+        293,
+        459,
+        696,
+        48
+      ],
+      "region": [
+        270,
+        445,
+        740,
+        80
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_mushroom_rank": {
+      "file": "images/chaos/node_progression/raw/event_mushroom_live.png",
+      "crop": [
+        112,
+        584,
+        294,
+        98
+      ],
+      "region": [
+        95,
+        565,
+        325,
+        130
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_mushroom_end": {
+      "file": "images/chaos/node_progression/raw/event_mushroom_end_live.png",
+      "crop": [
+        268,
+        458,
+        746,
+        50
+      ],
+      "region": [
+        250,
+        445,
+        780,
+        80
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_hero_rank_mark": {
+      "file": "images/chaos/node_progression/raw/rest_rank_menu_live.png",
+      "crop": [
+        361,
+        135,
+        20,
+        22
+      ],
+      "region": [
+        345,
+        120,
+        55,
+        370
+      ],
+      "threshold": 0.88,
+      "max_color_error": 0.15
+    },
+    "event_hero_action_dim": {
+      "file": "images/chaos/node_progression/raw/event_hero_departure_local_live.png",
+      "crop": [
+        938,
+        628,
+        300,
+        64
+      ],
+      "region": [
+        938,
+        628,
+        300,
+        64
+      ],
+      "exclude": [
+        [
+          18,
+          6,
+          264,
+          52
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "event_intro_panel": {
+      "file": "images/chaos/node_progression/raw/event_intro_issue17.png",
+      "crop": [
+        620,
+        433,
+        40,
+        15
+      ],
+      "region": [
+        612,
+        429,
+        56,
+        23
+      ],
+      "threshold": 0.94,
+      "max_color_error": 0.1
+    },
+    "event_advance": {
+      "file": "images/chaos/node_progression/raw/event_magic_result_live.png",
+      "crop": [
+        632,
+        691,
+        16,
+        14
+      ],
+      "region": [
+        600,
+        670,
+        80,
+        45
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "event_mushroom_random": {
+      "file": "images/chaos/node_progression/raw/event_mushroom_live.png",
+      "crop": [
+        865,
+        586,
+        309,
+        94
+      ],
+      "region": [
+        845,
+        570,
+        350,
+        120
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_stairs": {
+      "file": "images/chaos/node_progression/raw/event_stairs_live.png",
+      "crop": [
+        276,
+        464,
+        734,
+        44
+      ],
+      "region": [
+        260,
+        450,
+        770,
+        75
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_stairs_leave": {
+      "file": "images/chaos/node_progression/raw/event_stairs_live.png",
+      "crop": [
+        724,
+        581,
+        218,
+        34
+      ],
+      "region": [
+        700,
+        565,
+        270,
+        65
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_stairs_result": {
+      "file": "images/chaos/node_progression/raw/event_stairs_result_live.png",
+      "crop": [
+        283,
+        459,
+        715,
+        49
+      ],
+      "region": [
+        265,
+        445,
+        752,
+        80
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "defeat": {
+      "file": "images/chaos/node_progression/raw/battle_defeat_live.png",
+      "crop": [
+        550,
+        52,
+        184,
+        216
+      ],
+      "region": [
+        538,
+        40,
+        208,
+        240
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.15
+    },
+    "defeat_ornament": {
+      "file": "images/chaos/node_progression/raw/battle_defeat_live.png",
+      "crop": [
+        478,
+        150,
+        76,
+        112
+      ],
+      "region": [
+        466,
+        138,
+        100,
+        136
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.15
+    },
+    "expedition_summary": {
+      "file": "images/chaos/node_progression/raw/expedition_summary_live.png",
+      "crop": [
+        732,
+        150,
+        80,
+        94
+      ],
+      "region": [
+        724,
+        142,
+        96,
+        110
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.12
+    },
+    "summary_close": {
+      "file": "images/chaos/node_progression/raw/expedition_summary_live.png",
+      "crop": [
+        596,
+        685,
+        15,
+        15
+      ],
+      "region": [
+        570,
+        670,
+        170,
+        45
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.18
+    },
+    "exploration_entry": {
+      "file": "images/chaos/hero_selection/templates/themes/start_chaos_button.png",
+      "region": [
+        900,
+        600,
+        380,
+        120
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.12
+    },
+    "event_card_left": {
+      "file": "images/chaos/node_progression/raw/event_magic_circle_live.png",
+      "crop": [
+        73,
+        652,
+        20,
+        39
+      ],
+      "region": [
+        35,
+        640,
+        1210,
+        65
+      ],
+      "threshold": 0.86,
+      "max_color_error": 0.3
+    },
+    "event_card_right": {
+      "file": "images/chaos/node_progression/raw/event_magic_circle_live.png",
+      "crop": [
+        410,
+        552,
+        33,
+        36
+      ],
+      "region": [
+        35,
+        535,
+        1210,
+        165
+      ],
+      "threshold": 0.82,
+      "max_color_error": 0.3
+    },
+    "shop_frame": {
+      "file": "images/chaos/node_progression/raw/shop/shop_full.png",
+      "crop": [
+        381,
+        79,
+        47,
+        85
+      ],
+      "region": [
+        375,
+        73,
+        60,
+        100
+      ],
+      "threshold": 0.95,
+      "max_color_error": 0.04
+    },
+    "event_abandoned_pack": {
+      "file": "images/chaos/node_progression/raw/event_abandoned_pack_live.png",
+      "crop": [
+        284,
+        462,
+        707,
+        48
+      ],
+      "region": [
+        270,
+        450,
+        735,
+        70
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_pack_experience": {
+      "file": "images/chaos/node_progression/raw/event_abandoned_pack_live.png",
+      "crop": [
+        737,
+        588,
+        184,
+        92
+      ],
+      "region": [
+        710,
+        570,
+        230,
+        115
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_pack_result": {
+      "file": "images/chaos/node_progression/raw/event_abandoned_pack_result_live.png",
+      "crop": [
+        286,
+        460,
+        708,
+        48
+      ],
+      "region": [
+        275,
+        450,
+        730,
+        70
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_prayer_stone": {
+      "file": "images/chaos/node_progression/raw/event_prayer_stone_live.png",
+      "crop": [
+        435,
+        468,
+        412,
+        36
+      ],
+      "region": [
+        415,
+        455,
+        450,
+        60
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_prayer_read": {
+      "file": "images/chaos/node_progression/raw/event_prayer_stone_live.png",
+      "crop": [
+        720,
+        584,
+        218,
+        34
+      ],
+      "region": [
+        700,
+        570,
+        258,
+        60
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_ancient_mural": {
+      "file": "images/chaos/node_progression/raw/event_ancient_mural_live.png",
+      "crop": [
+        270,
+        458,
+        744,
+        34
+      ],
+      "region": [
+        250,
+        445,
+        784,
+        60
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_mural_fuel": {
+      "file": "images/chaos/node_progression/raw/event_ancient_mural_live.png",
+      "crop": [
+        888,
+        586,
+        266,
+        30
+      ],
+      "region": [
+        868,
+        572,
+        300,
+        60
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_broken_trap": {
+      "file": "images/chaos/node_progression/raw/event_broken_trap_live.png",
+      "crop": [
+        305,
+        460,
+        674,
+        32
+      ],
+      "region": [
+        285,
+        445,
+        714,
+        60
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_trap_battle": {
+      "file": "images/chaos/node_progression/raw/event_broken_trap_live.png",
+      "crop": [
+        330,
+        584,
+        236,
+        34
+      ],
+      "region": [
+        310,
+        570,
+        276,
+        60
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_broken_trap_result": {
+      "file": "images/chaos/node_progression/raw/event_broken_trap_result_live.png",
+      "crop": [
+        310,
+        454,
+        665,
+        32
+      ],
+      "region": [
+        290,
+        440,
+        705,
+        60
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_broken_mask": {
+      "file": "images/chaos/node_progression/raw/event_broken_mask_live.png",
+      "crop": [
+        290,
+        468,
+        700,
+        36
+      ],
+      "region": [
+        270,
+        455,
+        740,
+        60
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_mask_incense": {
+      "file": "images/chaos/node_progression/raw/event_broken_mask_live.png",
+      "crop": [
+        890,
+        584,
+        256,
+        34
+      ],
+      "region": [
+        870,
+        570,
+        296,
+        60
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "event_broken_mask_result": {
+      "file": "images/chaos/node_progression/raw/event_broken_mask_result_live.png",
+      "crop": [
+        288,
+        448,
+        708,
+        34
+      ],
+      "region": [
+        268,
+        435,
+        748,
+        60
+      ],
+      "threshold": 0.93,
+      "max_color_error": 0.055
+    },
+    "recruit_reward_title": {
+      "file": "images/chaos/node_progression/raw/event_recruit_reward_live.png",
+      "crop": [
+        535,
+        454,
+        212,
+        55
+      ],
+      "region": [
+        525,
+        445,
+        232,
+        75
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "exclude": [
+        [
+          18,
+          8,
+          176,
+          38
+        ]
+      ]
+    },
+    "recruit_continue": {
+      "file": "images/chaos/node_progression/raw/event_recruit_reward_live.png",
+      "crop": [
+        473,
+        615,
+        334,
+        75
+      ],
+      "region": [
+        460,
+        605,
+        360,
+        95
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055,
+      "exclude": [
+        [
+          28,
+          8,
+          278,
+          58
+        ]
+      ]
+    },
+    "event_blue_flower": {
+      "file": "images/chaos/node_progression/raw/event_blue_flower_live.png",
+      "crop": [
+        312,
+        467,
+        655,
+        39
+      ],
+      "region": [
+        290,
+        450,
+        700,
+        70
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_flower_rank": {
+      "file": "images/chaos/node_progression/raw/event_blue_flower_live.png",
+      "crop": [
+        143,
+        592,
+        229,
+        18
+      ],
+      "region": [
+        120,
+        575,
+        270,
+        50
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_firefly_garden": {
+      "file": "images/chaos/node_progression/raw/event_firefly_garden_live.png",
+      "crop": [
+        304,
+        478,
+        663,
+        18
+      ],
+      "region": [
+        280,
+        460,
+        710,
+        50
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_firefly_rank": {
+      "file": "images/chaos/node_progression/raw/event_firefly_garden_live.png",
+      "crop": [
+        146,
+        592,
+        224,
+        18
+      ],
+      "region": [
+        120,
+        575,
+        270,
+        50
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_observatory": {
+      "file": "images/chaos/node_progression/raw/event_observatory_live.png",
+      "crop": [
+        314,
+        467,
+        662,
+        40
+      ],
+      "region": [
+        290,
+        450,
+        710,
+        70
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_observatory_leave": {
+      "file": "images/chaos/node_progression/raw/event_observatory_live.png",
+      "crop": [
+        731,
+        592,
+        193,
+        18
+      ],
+      "region": [
+        700,
+        575,
+        250,
+        50
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_cliff_mark": {
+      "file": "images/chaos/node_progression/raw/event_cliff_mark_live.png",
+      "crop": [
+        300,
+        467,
+        680,
+        40
+      ],
+      "region": [
+        280,
+        450,
+        720,
+        70
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_cliff_leave": {
+      "file": "images/chaos/node_progression/raw/event_cliff_mark_live.png",
+      "crop": [
+        713,
+        592,
+        229,
+        18
+      ],
+      "region": [
+        690,
+        575,
+        270,
+        50
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_blue_flame": {
+      "file": "images/chaos/node_progression/raw/event_blue_flame_live.png",
+      "crop": [
+        300,
+        468,
+        680,
+        38
+      ],
+      "region": [
+        280,
+        450,
+        720,
+        70
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_flame_loot": {
+      "file": "images/chaos/node_progression/raw/event_blue_flame_live.png",
+      "crop": [
+        361,
+        592,
+        174,
+        18
+      ],
+      "region": [
+        330,
+        575,
+        230,
+        50
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_mask_followup": {
+      "file": "images/chaos/node_progression/raw/event_mask_followup_live.png",
+      "crop": [
+        300,
+        457,
+        680,
+        60
+      ],
+      "region": [
+        280,
+        440,
+        720,
+        90
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_mask_stop": {
+      "file": "images/chaos/node_progression/raw/event_mask_followup_live.png",
+      "crop": [
+        772,
+        592,
+        111,
+        18
+      ],
+      "region": [
+        740,
+        575,
+        170,
+        50
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_small_flame": {
+      "file": "images/chaos/node_progression/raw/event_small_flame_live.png",
+      "crop": [
+        300,
+        465,
+        680,
+        30
+      ],
+      "region": [
+        280,
+        450,
+        720,
+        60
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_small_flame_heal": {
+      "file": "images/chaos/node_progression/raw/event_small_flame_live.png",
+      "crop": [
+        165,
+        588,
+        190,
+        20
+      ],
+      "region": [
+        140,
+        570,
+        240,
+        50
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_small_flame_followup": {
+      "file": "images/chaos/node_progression/raw/event_small_flame_followup_live.png",
+      "crop": [
+        290,
+        460,
+        680,
+        45
+      ],
+      "region": [
+        270,
+        445,
+        720,
+        75
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_small_flame_leave": {
+      "file": "images/chaos/node_progression/raw/event_small_flame_followup_live.png",
+      "crop": [
+        715,
+        580,
+        215,
+        20
+      ],
+      "region": [
+        690,
+        565,
+        260,
+        50
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_windy_path": {
+      "file": "images/chaos/node_progression/raw/event_windy_path_live.png",
+      "crop": [
+        305,
+        465,
+        670,
+        25
+      ],
+      "region": [
+        280,
+        450,
+        720,
+        55
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_windy_path_thief": {
+      "file": "images/chaos/node_progression/raw/event_windy_path_live.png",
+      "crop": [
+        520,
+        588,
+        240,
+        24
+      ],
+      "region": [
+        490,
+        570,
+        300,
+        55
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.07
+    },
+    "event_two_paths": {
+      "file": "images/chaos/node_progression/raw/event_two_paths_live.png",
+      "crop": [
+        537,
+        478,
+        209,
+        18
+      ],
+      "region": [
+        520,
+        465,
+        245,
+        45
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06
+    },
+    "event_two_paths_loot": {
+      "file": "images/chaos/node_progression/raw/event_two_paths_live.png",
+      "crop": [
+        363,
+        592,
+        175,
+        18
+      ],
+      "region": [
+        350,
+        580,
+        200,
+        45
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06
+    },
+    "event_wall_torch": {
+      "file": "images/chaos/node_progression/raw/event_wall_torch_live.png",
+      "crop": [
+        350,
+        475,
+        250,
+        26
+      ],
+      "region": [
+        340,
+        470,
+        270,
+        36
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_wall_torch_exp": {
+      "file": "images/chaos/node_progression/raw/event_wall_torch_live.png",
+      "crop": [
+        735,
+        588,
+        190,
+        27
+      ],
+      "region": [
+        725,
+        580,
+        210,
+        40
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_wall_torch_result": {
+      "file": "images/chaos/node_progression/raw/event_wall_torch_result_live.png",
+      "crop": [
+        350,
+        480,
+        250,
+        26
+      ],
+      "region": [
+        340,
+        470,
+        270,
+        40
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_old_woman": {
+      "file": "images/chaos/node_progression/raw/event_old_woman_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_old_woman_loot": {
+      "file": "images/chaos/node_progression/raw/event_old_woman_live.png",
+      "crop": [
+        120,
+        588,
+        180,
+        27
+      ],
+      "region": [
+        110,
+        578,
+        200,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_golden_altar": {
+      "file": "images/chaos/node_progression/raw/event_golden_altar_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_golden_altar_rank": {
+      "file": "images/chaos/node_progression/raw/event_golden_altar_live.png",
+      "crop": [
+        540,
+        588,
+        120,
+        27
+      ],
+      "region": [
+        530,
+        578,
+        140,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_golden_altar_flee": {
+      "file": "images/chaos/node_progression/raw/event_golden_altar_live.png",
+      "crop": [
+        880,
+        588,
+        180,
+        27
+      ],
+      "region": [
+        870,
+        578,
+        200,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_mimic": {
+      "file": "images/chaos/node_progression/raw/event_mimic_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_mimic_leave": {
+      "file": "images/chaos/node_progression/raw/event_mimic_live.png",
+      "crop": [
+        720,
+        588,
+        150,
+        27
+      ],
+      "region": [
+        710,
+        578,
+        170,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_temple_ruins": {
+      "file": "images/chaos/node_progression/raw/event_temple_ruins_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_temple_ruins_recruit": {
+      "file": "images/chaos/node_progression/raw/event_temple_ruins_live.png",
+      "crop": [
+        680,
+        588,
+        200,
+        27
+      ],
+      "region": [
+        670,
+        578,
+        220,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_gatekeeper_sword": {
+      "file": "images/chaos/node_progression/raw/event_gatekeeper_sword_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_gatekeeper_sword_battle": {
+      "file": "images/chaos/node_progression/raw/event_gatekeeper_sword_live.png",
+      "crop": [
+        140,
+        588,
+        160,
+        27
+      ],
+      "region": [
+        130,
+        578,
+        180,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_door_crevice": {
+      "file": "images/chaos/node_progression/raw/event_door_crevice_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_door_crevice_fuel": {
+      "file": "images/chaos/node_progression/raw/event_door_crevice_live.png",
+      "crop": [
+        300,
+        588,
+        200,
+        27
+      ],
+      "region": [
+        290,
+        578,
+        220,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_armory_enemy": {
+      "file": "images/chaos/node_progression/raw/event_armory_enemy_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_armory_enemy_battle": {
+      "file": "images/chaos/node_progression/raw/event_armory_enemy_live.png",
+      "crop": [
+        130,
+        588,
+        180,
+        27
+      ],
+      "region": [
+        120,
+        578,
+        200,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_armory_enemy_leave": {
+      "file": "images/chaos/node_progression/raw/event_armory_enemy_live.png",
+      "crop": [
+        900,
+        588,
+        150,
+        27
+      ],
+      "region": [
+        890,
+        578,
+        170,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_deep_pond": {
+      "file": "images/chaos/node_progression/raw/event_deep_pond_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_deep_pond_loot": {
+      "file": "images/chaos/node_progression/raw/event_deep_pond_live.png",
+      "crop": [
+        320,
+        588,
+        180,
+        27
+      ],
+      "region": [
+        310,
+        578,
+        200,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_library_book": {
+      "file": "images/chaos/node_progression/raw/event_library_book_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_library_book_loot": {
+      "file": "images/chaos/node_progression/raw/event_library_book_live.png",
+      "crop": [
+        280,
+        588,
+        220,
+        27
+      ],
+      "region": [
+        270,
+        578,
+        240,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_ritual_altar": {
+      "file": "images/chaos/node_progression/raw/event_ritual_altar_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_ritual_altar_leave": {
+      "file": "images/chaos/node_progression/raw/event_ritual_altar_live.png",
+      "crop": [
+        710,
+        588,
+        160,
+        27
+      ],
+      "region": [
+        700,
+        578,
+        180,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_prison_search": {
+      "file": "images/chaos/node_progression/raw/event_prison_search_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_prison_search_fuel": {
+      "file": "images/chaos/node_progression/raw/event_prison_search_live.png",
+      "crop": [
+        480,
+        588,
+        220,
+        27
+      ],
+      "region": [
+        470,
+        578,
+        240,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_prison_search_battle": {
+      "file": "images/chaos/node_progression/raw/event_prison_search_live.png",
+      "crop": [
+        110,
+        588,
+        200,
+        27
+      ],
+      "region": [
+        100,
+        578,
+        220,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_prison_search_heal": {
+      "file": "images/chaos/node_progression/raw/event_prison_search_live.png",
+      "crop": [
+        860,
+        588,
+        220,
+        27
+      ],
+      "region": [
+        850,
+        578,
+        240,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_spirit_dance": {
+      "file": "images/chaos/node_progression/raw/event_spirit_dance_live.png",
+      "crop": [
+        250,
+        485,
+        240,
+        26
+      ],
+      "region": [
+        240,
+        475,
+        260,
+        46
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05
+    },
+    "event_spirit_dance_heal": {
+      "file": "images/chaos/node_progression/raw/event_spirit_dance_live.png",
+      "crop": [
+        280,
+        588,
+        220,
+        27
+      ],
+      "region": [
+        270,
+        578,
+        240,
+        47
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.08
+    },
+    "event_rank_reward_button": {
+      "file": "images/chaos/node_progression/raw/event_rank_reward_live.png",
+      "crop": [
+        535,
+        454,
+        210,
+        54
+      ],
+      "region": [
+        535,
+        454,
+        210,
+        54
+      ],
+      "exclude": [
+        [
+          18,
+          8,
+          174,
+          38
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055
+    },
+    "event_reward_continue": {
+      "file": "images/chaos/node_progression/raw/event_rank_reward_live.png",
+      "crop": [
+        475,
+        614,
+        330,
+        77
+      ],
+      "region": [
+        475,
+        614,
+        330,
+        77
+      ],
+      "exclude": [
+        [
+          28,
+          14,
+          274,
+          48
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055
+    },
+    "event_bone_throne": {
+      "file": "images/chaos/node_progression/raw/event_bone_throne_live.png",
+      "crop": [
+        286,
+        463,
+        710,
+        44
+      ],
+      "region": [
+        270,
+        450,
+        740,
+        70
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.055
+    },
+    "event_bone_throne_rank": {
+      "file": "images/chaos/node_progression/raw/event_bone_throne_live.png",
+      "crop": [
+        863,
+        581,
+        315,
+        97
+      ],
+      "region": [
+        845,
+        560,
+        350,
+        128
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.055
+    },
+    "rank_result_mark": {
+      "file": "images/chaos/node_progression/raw/rank_result_event_live.png",
+      "crop": [
+        893,
+        220,
+        21,
+        24
+      ],
+      "region": [
+        710,
+        205,
+        320,
+        50
+      ],
+      "threshold": 0.88,
+      "max_color_error": 0.12
+    },
+    "rank_result_arrow": {
+      "file": "images/chaos/node_progression/raw/rank_result_event_live.png",
+      "crop": [
+        837,
+        217,
+        26,
+        24
+      ],
+      "region": [
+        710,
+        205,
+        320,
+        50
+      ],
+      "threshold": 0.85,
+      "max_color_error": 0.15
+    },
+    "event_blood_shelter": {
+      "file": "images/chaos/node_progression/raw/event_blood_shelter_live.png",
+      "crop": [
+        270,
+        463,
+        735,
+        48
+      ],
+      "region": [
+        260,
+        453,
+        755,
+        68
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "event_blood_shelter_choice_1": {
+      "file": "images/chaos/node_progression/raw/event_blood_shelter_live.png",
+      "crop": [
+        96,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        88,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "event_blood_shelter_choice_3": {
+      "file": "images/chaos/node_progression/raw/event_blood_shelter_live.png",
+      "crop": [
+        856,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        848,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "event_open_spellbook": {
+      "file": "images/chaos/node_progression/raw/event_open_spellbook_live.png",
+      "crop": [
+        270,
+        463,
+        735,
+        48
+      ],
+      "region": [
+        260,
+        453,
+        755,
+        68
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "event_open_spellbook_choice_3": {
+      "file": "images/chaos/node_progression/raw/event_open_spellbook_live.png",
+      "crop": [
+        856,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        848,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "event_broken_stele": {
+      "file": "images/chaos/node_progression/raw/event_broken_stele_live.png",
+      "crop": [
+        270,
+        463,
+        735,
+        48
+      ],
+      "region": [
+        260,
+        453,
+        755,
+        68
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "event_broken_stele_choice_1": {
+      "file": "images/chaos/node_progression/raw/event_broken_stele_live.png",
+      "crop": [
+        286,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        278,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "event_bent_bars": {
+      "file": "images/chaos/node_progression/raw/event_bent_bars_live.png",
+      "crop": [
+        270,
+        463,
+        735,
+        48
+      ],
+      "region": [
+        260,
+        453,
+        755,
+        68
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "event_bent_bars_choice_3": {
+      "file": "images/chaos/node_progression/raw/event_bent_bars_live.png",
+      "crop": [
+        856,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        848,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "event_sharp_teeth": {
+      "file": "images/chaos/node_progression/raw/event_sharp_teeth_live.png",
+      "crop": [
+        270,
+        463,
+        735,
+        48
+      ],
+      "region": [
+        260,
+        453,
+        755,
+        68
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "event_sharp_teeth_choice_2": {
+      "file": "images/chaos/node_progression/raw/event_sharp_teeth_live.png",
+      "crop": [
+        666,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        658,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "event_wind_prayer": {
+      "file": "images/chaos/node_progression/raw/event_wind_prayer_live.png",
+      "crop": [
+        270,
+        463,
+        735,
+        48
+      ],
+      "region": [
+        260,
+        453,
+        755,
+        68
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "event_wind_prayer_choice_2": {
+      "file": "images/chaos/node_progression/raw/event_wind_prayer_live.png",
+      "crop": [
+        666,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        658,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "event_feuding_tablet": {
+      "file": "images/chaos/node_progression/raw/event_feuding_tablet_live.png",
+      "crop": [
+        270,
+        463,
+        735,
+        48
+      ],
+      "region": [
+        260,
+        453,
+        755,
+        68
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "event_feuding_tablet_choice_2": {
+      "file": "images/chaos/node_progression/raw/event_feuding_tablet_live.png",
+      "crop": [
+        666,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        658,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "event_torn_map": {
+      "file": "images/chaos/node_progression/raw/event_torn_map_live.png",
+      "crop": [
+        270,
+        463,
+        735,
+        48
+      ],
+      "region": [
+        260,
+        453,
+        755,
+        68
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "event_torn_map_choice_2": {
+      "file": "images/chaos/node_progression/raw/event_torn_map_live.png",
+      "crop": [
+        666,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        658,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "event_wandering_ghost": {
+      "file": "images/chaos/node_progression/raw/event_wandering_ghost_live.png",
+      "crop": [
+        270,
+        463,
+        735,
+        48
+      ],
+      "region": [
+        260,
+        453,
+        755,
+        68
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "event_wandering_ghost_choice_1": {
+      "file": "images/chaos/node_progression/raw/event_wandering_ghost_live.png",
+      "crop": [
+        286,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        278,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "shop_future_investment": {
+      "file": "images/chaos/node_progression/templates/shop/future_investment.png",
+      "crop": [
+        0,
+        0,
+        164,
+        174
+      ],
+      "region": [
+        380,
+        80,
+        780,
+        520
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "shop_purchase_dialog": {
+      "file": "images/chaos/node_progression/raw/shop/future_investment_confirm.png",
+      "crop": [
+        580,
+        138,
+        125,
+        37
+      ],
+      "region": [
+        560,
+        125,
+        165,
+        62
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "shop_investment_confirm_item": {
+      "file": "images/chaos/node_progression/raw/shop/future_investment_confirm.png",
+      "crop": [
+        505,
+        313,
+        74,
+        75
+      ],
+      "region": [
+        490,
+        298,
+        266,
+        105
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "shop_purchase_button": {
+      "file": "images/chaos/node_progression/raw/shop/future_investment_confirm.png",
+      "crop": [
+        795,
+        490,
+        51,
+        33
+      ],
+      "region": [
+        780,
+        475,
+        85,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "shop_purchase_cancel": {
+      "file": "images/chaos/node_progression/raw/shop/future_investment_confirm.png",
+      "crop": [
+        440,
+        490,
+        51,
+        33
+      ],
+      "region": [
+        425,
+        475,
+        85,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "shop_purchase_done": {
+      "file": "images/chaos/node_progression/raw/shop/future_investment_purchased.png",
+      "crop": [
+        445,
+        290,
+        80,
+        29
+      ],
+      "region": [
+        380,
+        80,
+        780,
+        520
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "shop_future_investment_title": {
+      "file": "images/chaos/node_progression/templates/shop/future_investment.png",
+      "crop": [
+        30,
+        14,
+        108,
+        30
+      ],
+      "region": [
+        380,
+        80,
+        780,
+        520
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.1
+    },
+    "shop_insufficient_notice": {
+      "file": "images/chaos/node_progression/raw/shop/shop_not_enough_message.png",
+      "crop": [
+        474,
+        650,
+        336,
+        27
+      ],
+      "region": [
+        440,
+        632,
+        400,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.12
+    },
+    "event_rusted_bars": {
+      "file": "images/chaos/node_progression/raw/event_rusted_bars_live.png",
+      "crop": [
+        280,
+        463,
+        720,
+        48
+      ],
+      "region": [
+        270,
+        453,
+        740,
+        68
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.08
+    },
+    "event_rusted_bars_choice_2": {
+      "file": "images/chaos/node_progression/raw/event_rusted_bars_live.png",
+      "crop": [
+        476,
+        587,
+        326,
+        90
+      ],
+      "region": [
+        468,
+        579,
+        342,
+        106
+      ],
+      "threshold": 0.87,
+      "max_color_error": 0.1
+    },
+    "event_loot_consume_selected_slot": {
+      "file": "images/chaos/node_progression/raw/event_loot_consume_leaf_selected_live.png",
+      "crop": [
+        849,
+        510,
+        28,
+        28
+      ],
+      "region": [
+        650,
+        500,
+        490,
+        110
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "consume_confirm_active": {
+      "file": "images/chaos/node_progression/raw/event_loot_consume_leaf_selected_live.png",
+      "crop": [
+        472,
+        636,
+        336,
+        68
+      ],
+      "region": [
+        472,
+        636,
+        336,
+        68
+      ],
+      "exclude": [
+        [
+          32,
+          8,
+          272,
+          48
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "consume_confirm_dim": {
+      "file": "images/chaos/node_progression/raw/event_loot_consume_leaf_live.png",
+      "crop": [
+        472,
+        636,
+        336,
+        68
+      ],
+      "region": [
+        472,
+        636,
+        336,
+        68
+      ],
+      "exclude": [
+        [
+          32,
+          8,
+          272,
+          48
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "battle_rank_complete_knight": {
+      "file": "images/chaos/hero_selection/raw/knight_select_finish.png",
+      "crop": [
+        300,
+        505,
+        28,
+        28
+      ],
+      "region": [
+        704,
+        532,
+        48,
+        48
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "battle_rank_complete_warrior": {
+      "file": "images/chaos/node_progression/raw/battle/victory_rank_complete_warrior_local_live.png",
+      "crop": [
+        715,
+        541,
+        28,
+        28
+      ],
+      "region": [
+        704,
+        532,
+        48,
+        48
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "battle_rank_complete_soul_weaver": {
+      "file": "images/chaos/hero_selection/raw/soul_weaver_destina_recruited_live.png",
+      "crop": [
+        860,
+        505,
+        28,
+        28
+      ],
+      "region": [
+        704,
+        532,
+        48,
+        48
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "battle_rank_complete_thief": {
+      "file": "images/chaos/node_progression/raw/battle/victory_rank_complete_live.png",
+      "crop": [
+        715,
+        541,
+        28,
+        28
+      ],
+      "region": [
+        704,
+        532,
+        48,
+        48
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.1
+    },
+    "event_rank_reward_icon": {
+      "file": "images/chaos/node_progression/raw/event_rank_reward_live.png",
+      "crop": [
+        610,
+        160,
+        70,
+        76
+      ],
+      "region": [
+        590,
+        145,
+        110,
+        105
+      ],
+      "threshold": 0.92,
+      "max_color_error": 0.055
+    },
+    "battle_loot_icon": {
+      "file": "images/chaos/node_progression/templates/battle/loot_icon.png",
+      "crop": [
+        1,
+        5,
+        73,
+        60
+      ],
+      "region": [
+        240,
+        205,
+        800,
+        95
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "battle_reward_button": {
+      "file": "images/chaos/node_progression/templates/battle/reward_button.png",
+      "region": [
+        220,
+        495,
+        850,
+        80
+      ],
+      "exclude": [
+        [
+          18,
+          8,
+          176,
+          38
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "battle_rank_icon": {
+      "file": "images/chaos/node_progression/raw/battle/victory_rank_reward_live.png",
+      "crop": [
+        600,
+        215,
+        80,
+        80
+      ],
+      "region": [
+        240,
+        205,
+        800,
+        95
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "supply_menu_first_variant": {
+      "file": "images/chaos/node_progression/templates/supply/menu_first.png",
+      "region": [
+        905,
+        258,
+        330,
+        94
+      ],
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055
+    },
+    "supply_loot_variant": {
+      "file": "images/chaos/node_progression/templates/supply/loot_active.png",
+      "region": [
+        905,
+        368,
+        330,
+        94
+      ],
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.055
+    },
+    "ticket_class_all": {
+      "file": "images/chaos/node_progression/templates/recruitment/all_ticket_symbol.png",
+      "region": [
+        585,
+        145,
+        115,
+        110
+      ],
+      "match_scales": [
+        0.95,
+        1,
+        1.05
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "rest_option_4_active": {
+      "file": "images/chaos/node_progression/templates/rest/recovery_active.png",
+      "region": [
+        905,
+        478,
+        330,
+        94
+      ],
+      "exclude": [
+        [
+          18,
+          14,
+          294,
+          70
+        ],
+        [
+          310,
+          30,
+          20,
+          36
+        ]
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.09
+    },
+    "shop_display_base": {
+      "file": "images/chaos/node_progression/raw/shop/shop_full.png",
+      "crop": [
+        381,
+        570,
+        18,
+        38
+      ],
+      "region": [
+        375,
+        560,
+        40,
+        55
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06
+    },
+    "shop_detail": {
+      "file": "images/chaos/node_progression/templates/nodes/shop_detail_icon.png",
+      "region": [
+        1200,
+        85,
+        70,
+        65
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.06
+    },
+    "summary_nodes_icon": {
+      "file": "images/chaos/node_progression/raw/expedition_summary_live.png",
+      "crop": [
+        530,
+        156,
+        80,
+        80
+      ],
+      "region": [
+        522,
+        148,
+        96,
+        96
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.12
+    },
+    "summary_fragments_icon": {
+      "file": "images/chaos/node_progression/raw/expedition_summary_live.png",
+      "crop": [
+        933,
+        158,
+        68,
+        72
+      ],
+      "region": [
+        925,
+        150,
+        84,
+        88
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.12
+    },
+    "summary_loot_icon": {
+      "file": "images/chaos/node_progression/raw/expedition_summary_live.png",
+      "crop": [
+        1130,
+        156,
+        80,
+        80
+      ],
+      "region": [
+        1122,
+        148,
+        96,
+        96
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.12
+    },
+    "cn_story_advance": {
+      "file": "images/chaos/node_progression/raw/cn_story_advance_live.png",
+      "crop": [
+        631,
+        691,
+        22,
+        18
+      ],
+      "region": [
+        560,
+        665,
+        160,
+        55
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.05,
+      "cn_note": "CN client narrative dialogue bottom advance arrow"
+    },
+    "cn_story_skip": {
+      "file": "images/chaos/node_progression/raw/cn_story_skip_live.png",
+      "crop": [
+        1188,
+        20,
+        62,
+        34
+      ],
+      "region": [
+        1140,
+        8,
+        120,
+        60
+      ],
+      "threshold": 0.9,
+      "max_color_error": 0.22,
+      "cn_note": "CN client story top-right skip button text (跳过)"
+    }
+  },
+  "loot_cards": [
+    [
+      195,
+      96,
+      250,
+      425
+    ],
+    [
+      515,
+      96,
+      250,
+      425
+    ],
+    [
+      835,
+      96,
+      250,
+      425
+    ]
+  ],
+  "events": [
+    {
+      "id": "magic_circle",
+      "state_marker": "event_magic_circle",
+      "result_marker": "event_magic_result",
+      "choices": [
+        {
+          "choice_marker": "event_magic_safe",
+          "effect": "battle_reward",
+          "bounds": [
+            78,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          840,
+          556,
+          359,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "mushroom",
+      "state_marker": "event_mushroom",
+      "result_marker": "event_mushroom_result",
+      "choices": [
+        {
+          "choice_marker": "event_mushroom_rank",
+          "effect": "rank_up",
+          "bounds": [
+            78,
+            556,
+            362,
+            131
+          ]
+        },
+        {
+          "choice_marker": "event_mushroom_random",
+          "effect": "random_loot",
+          "bounds": [
+            840,
+            556,
+            359,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          840,
+          556,
+          359,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "stairs",
+      "state_marker": "event_stairs",
+      "choices": [
+        {
+          "choice_marker": "event_stairs_leave",
+          "effect": "leave",
+          "bounds": [
+            646,
+            556,
+            363,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          361,
+          131
+        ],
+        [
+          646,
+          556,
+          363,
+          131
+        ]
+      ],
+      "result_marker": "event_stairs_result"
+    },
+    {
+      "id": "abandoned_pack",
+      "state_marker": "event_abandoned_pack",
+      "choices": [
+        {
+          "choice_marker": "event_pack_experience",
+          "effect": "experience",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ],
+      "result_marker": "event_pack_result"
+    },
+    {
+      "id": "prayer_stone",
+      "state_marker": "event_prayer_stone",
+      "choices": [
+        {
+          "choice_marker": "event_prayer_read",
+          "effect": "experience",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "ancient_mural",
+      "state_marker": "event_ancient_mural",
+      "choices": [
+        {
+          "choice_marker": "event_mural_fuel",
+          "effect": "currency_reward",
+          "bounds": [
+            838,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "broken_trap",
+      "state_marker": "event_broken_trap",
+      "result_marker": "event_broken_trap_result",
+      "choices": [
+        {
+          "choice_marker": "event_trap_battle",
+          "effect": "battle_reward",
+          "bounds": [
+            268,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "broken_mask",
+      "state_marker": "event_broken_mask",
+      "result_marker": "event_broken_mask_result",
+      "choices": [
+        {
+          "choice_marker": "event_mask_incense",
+          "effect": "random_loot",
+          "bounds": [
+            838,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "blue_flower",
+      "state_marker": "event_blue_flower",
+      "choices": [
+        {
+          "choice_marker": "event_flower_rank",
+          "effect": "rank_up",
+          "bounds": [
+            78,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "firefly_garden",
+      "state_marker": "event_firefly_garden",
+      "choices": [
+        {
+          "choice_marker": "event_firefly_rank",
+          "effect": "rank_up",
+          "bounds": [
+            78,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "observatory",
+      "state_marker": "event_observatory",
+      "choices": [
+        {
+          "choice_marker": "event_observatory_leave",
+          "effect": "leave",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "cliff_mark",
+      "state_marker": "event_cliff_mark",
+      "choices": [
+        {
+          "choice_marker": "event_cliff_leave",
+          "effect": "leave",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "blue_flame",
+      "state_marker": "event_blue_flame",
+      "choices": [
+        {
+          "choice_marker": "event_flame_loot",
+          "effect": "random_loot",
+          "bounds": [
+            268,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "broken_mask_followup",
+      "state_marker": "event_mask_followup",
+      "choices": [
+        {
+          "choice_marker": "event_mask_stop",
+          "effect": "leave",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "small_flame",
+      "state_marker": "event_small_flame",
+      "choices": [
+        {
+          "choice_marker": "event_small_flame_heal",
+          "effect": "heal",
+          "bounds": [
+            78,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "small_flame_followup",
+      "state_marker": "event_small_flame_followup",
+      "choices": [
+        {
+          "choice_marker": "event_small_flame_leave",
+          "effect": "leave",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "windy_path",
+      "state_marker": "event_windy_path",
+      "choices": [
+        {
+          "choice_marker": "event_windy_path_thief",
+          "effect": "hero_recruit",
+          "bounds": [
+            458,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "two_paths",
+      "state_marker": "event_two_paths",
+      "choices": [
+        {
+          "choice_marker": "event_two_paths_loot",
+          "effect": "random_loot",
+          "bounds": [
+            268,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "wall_torch",
+      "state_marker": "event_wall_torch",
+      "result_marker": "event_wall_torch_result",
+      "choices": [
+        {
+          "choice_marker": "event_wall_torch_exp",
+          "effect": "experience",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "old_woman",
+      "state_marker": "event_old_woman",
+      "choices": [
+        {
+          "choice_marker": "event_old_woman_loot",
+          "effect": "random_loot",
+          "bounds": [
+            78,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "golden_altar",
+      "state_marker": "event_golden_altar",
+      "choices": [
+        {
+          "choice_marker": "event_golden_altar_rank",
+          "effect": "rank_up",
+          "bounds": [
+            458,
+            556,
+            362,
+            131
+          ]
+        },
+        {
+          "choice_marker": "event_golden_altar_flee",
+          "effect": "currency_reward",
+          "bounds": [
+            838,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "mimic",
+      "state_marker": "event_mimic",
+      "choices": [
+        {
+          "choice_marker": "event_mimic_leave",
+          "effect": "leave",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "temple_ruins",
+      "state_marker": "event_temple_ruins",
+      "choices": [
+        {
+          "choice_marker": "event_temple_ruins_recruit",
+          "effect": "hero_recruit",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "gatekeeper_sword",
+      "state_marker": "event_gatekeeper_sword",
+      "choices": [
+        {
+          "choice_marker": "event_gatekeeper_sword_battle",
+          "effect": "battle_reward",
+          "bounds": [
+            78,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "door_crevice",
+      "state_marker": "event_door_crevice",
+      "choices": [
+        {
+          "choice_marker": "event_door_crevice_fuel",
+          "effect": "currency_reward",
+          "bounds": [
+            268,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "armory_enemy",
+      "state_marker": "event_armory_enemy",
+      "choices": [
+        {
+          "choice_marker": "event_armory_enemy_battle",
+          "effect": "battle_reward",
+          "bounds": [
+            78,
+            556,
+            362,
+            131
+          ]
+        },
+        {
+          "choice_marker": "event_armory_enemy_leave",
+          "effect": "leave",
+          "bounds": [
+            838,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "deep_pond",
+      "state_marker": "event_deep_pond",
+      "choices": [
+        {
+          "choice_marker": "event_deep_pond_loot",
+          "effect": "random_loot",
+          "bounds": [
+            268,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "library_book",
+      "state_marker": "event_library_book",
+      "choices": [
+        {
+          "choice_marker": "event_library_book_loot",
+          "effect": "random_loot",
+          "bounds": [
+            268,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "ritual_altar",
+      "state_marker": "event_ritual_altar",
+      "choices": [
+        {
+          "choice_marker": "event_ritual_altar_leave",
+          "effect": "leave",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "prison_search",
+      "state_marker": "event_prison_search",
+      "choices": [
+        {
+          "choice_marker": "event_prison_search_fuel",
+          "effect": "currency_reward",
+          "bounds": [
+            458,
+            556,
+            362,
+            131
+          ]
+        },
+        {
+          "choice_marker": "event_prison_search_battle",
+          "effect": "battle_reward",
+          "bounds": [
+            78,
+            556,
+            362,
+            131
+          ]
+        },
+        {
+          "choice_marker": "event_prison_search_heal",
+          "effect": "heal",
+          "bounds": [
+            838,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "spirit_dance",
+      "state_marker": "event_spirit_dance",
+      "choices": [
+        {
+          "choice_marker": "event_spirit_dance_heal",
+          "effect": "heal",
+          "bounds": [
+            268,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "bone_throne",
+      "state_marker": "event_bone_throne",
+      "choices": [
+        {
+          "choice_marker": "event_bone_throne_rank",
+          "effect": "rank_up",
+          "bounds": [
+            838,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ]
+    },
+    {
+      "id": "blood_shelter",
+      "state_marker": "event_blood_shelter",
+      "choices": [
+        {
+          "choice_marker": "event_blood_shelter_choice_1",
+          "effect": "rank_up",
+          "bounds": [
+            78,
+            556,
+            362,
+            131
+          ]
+        },
+        {
+          "choice_marker": "event_blood_shelter_choice_3",
+          "effect": "experience",
+          "bounds": [
+            838,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ],
+      "source_report": "20260926_205529_578900"
+    },
+    {
+      "id": "open_spellbook",
+      "state_marker": "event_open_spellbook",
+      "choices": [
+        {
+          "choice_marker": "event_open_spellbook_choice_3",
+          "effect": "rank_up",
+          "bounds": [
+            838,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ],
+      "source_report": "20260926_210650_485000"
+    },
+    {
+      "id": "broken_stele",
+      "state_marker": "event_broken_stele",
+      "choices": [
+        {
+          "choice_marker": "event_broken_stele_choice_1",
+          "effect": "currency_reward",
+          "bounds": [
+            268,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ],
+      "source_report": "20260927_123553_235600"
+    },
+    {
+      "id": "bent_bars",
+      "state_marker": "event_bent_bars",
+      "choices": [
+        {
+          "choice_marker": "event_bent_bars_choice_3",
+          "effect": "experience",
+          "bounds": [
+            838,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ],
+      "source_report": "20260927_125850_370400"
+    },
+    {
+      "id": "sharp_teeth",
+      "state_marker": "event_sharp_teeth",
+      "choices": [
+        {
+          "choice_marker": "event_sharp_teeth_choice_2",
+          "effect": "leave",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ],
+      "source_report": "20260927_140815_572600"
+    },
+    {
+      "id": "wind_prayer",
+      "state_marker": "event_wind_prayer",
+      "choices": [
+        {
+          "choice_marker": "event_wind_prayer_choice_2",
+          "effect": "experience",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ],
+      "source_report": "20260927_175306_370400"
+    },
+    {
+      "id": "feuding_tablet",
+      "state_marker": "event_feuding_tablet",
+      "choices": [
+        {
+          "choice_marker": "event_feuding_tablet_choice_2",
+          "effect": "hero_recruit",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ],
+      "source_report": "20260927_191230_38200"
+    },
+    {
+      "id": "torn_map",
+      "state_marker": "event_torn_map",
+      "choices": [
+        {
+          "choice_marker": "event_torn_map_choice_2",
+          "effect": "leave",
+          "bounds": [
+            648,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ],
+      "source_report": "20260927_193603_802300"
+    },
+    {
+      "id": "wandering_ghost",
+      "state_marker": "event_wandering_ghost",
+      "choices": [
+        {
+          "choice_marker": "event_wandering_ghost_choice_1",
+          "effect": "currency_reward",
+          "bounds": [
+            268,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          268,
+          556,
+          362,
+          131
+        ],
+        [
+          648,
+          556,
+          362,
+          131
+        ]
+      ],
+      "source_report": "20260928_114847_921700"
+    },
+    {
+      "id": "rusted_bars",
+      "state_marker": "event_rusted_bars",
+      "choices": [
+        {
+          "choice_marker": "event_rusted_bars_choice_2",
+          "effect": "battle_reward",
+          "bounds": [
+            458,
+            556,
+            362,
+            131
+          ]
+        }
+      ],
+      "choice_regions": [
+        [
+          78,
+          556,
+          362,
+          131
+        ],
+        [
+          458,
+          556,
+          362,
+          131
+        ],
+        [
+          838,
+          556,
+          362,
+          131
+        ]
+      ],
+      "source_report": "20261001_101505_157600"
+    }
+  ],
+  "event_result_markers": [
+    "event_mushroom_end",
+    "event_wall_torch_result"
+  ],
+  "event_effect_priority": [
+    "rank_up",
+    "experience",
+    "currency_reward",
+    "battle_reward",
+    "heal",
+    "hero_recruit",
+    "random_loot",
+    "leave"
+  ],
+  "event_advance_bounds": [
+    620,
+    680,
+    40,
+    30
+  ],
+  "event_loot_consume_bounds": [
+    472,
+    642,
+    336,
+    62
+  ],
+  "recognition_attempts": 3,
+  "recognition_retry_seconds": 1,
+  "summary_boss_count_region": [
+    268,
+    236,
+    29,
+    29
+  ],
+  "rank_result_close_bounds": [
+    582,
+    679,
+    120,
+    24
+  ],
+  "shop_purchase": {
+    "price_offset": [
+      71,
+      193,
+      45,
+      29
+    ],
+    "button_offset": [
+      6,
+      185,
+      150,
+      45
+    ],
+    "currency_region": [
+      922,
+      18,
+      56,
+      32
+    ],
+    "confirm_price_region": [
+      680,
+      489,
+      48,
+      34
+    ]
+  },
+  "levelup_close_bounds": [
+    582,
+    624,
+    116,
+    28
+  ],
+  "blocked_choice_crops": {
+    "dont_select_1.png": [
+      53,
+      7,
+      75,
+      74
+    ],
+    "dont_select_2.png": [
+      69,
+      5,
+      89,
+      88
+    ],
+    "dont_select_3.png": [
+      40,
+      6,
+      81,
+      65
+    ]
+  },
+  "event_loot_consume_plus_region": [
+    650,
+    510,
+    490,
+    100
+  ]
+}

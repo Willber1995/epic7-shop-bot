@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+release/
+updates/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Logs
+logs/
+*.log
+docs/data/*.csv
+
+# IDE
+.codex
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Screenshots
+screenshots/
+*.png
+!images/**/*.png
+!tests/fixtures/**/*.png
+!old/equipment_reroll/images/**/*.png
+!old/event/images/**/*.png
+
+# ADB tools (사용자가 직접 다운로드)
+tools/adb/*.exe
+tools/adb/*.dll
+platform-tools/
+platform-tools.zip
+
+# Local matching screenshots
+images/raws/
+
+# Local development records, archived implementations, and one-off utilities.
+# Keep public release notes; user guides live in the root README files.
+/docs/*
+!/docs/releases/
+!/docs/中文版说明.md
+/DEPLOY.md
+/old/
+/images/**/*.md
+/images/README.txt
+/tests/fixtures/**/*.md
+/fix_png_metadata.py
+/test_image_match.py
+/tools/audit_exploration_images.py
+/tools/run_gui_preview.sh
