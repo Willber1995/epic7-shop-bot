@@ -75,6 +75,33 @@ class RecoveryTests(unittest.TestCase):
         self.bot._rankup.assert_called_once()
         self.assertEqual(self.bot._guarded_tap.call_count, 2)
 
+    def test_rank_menu_result_rest_returns_to_rest_handler(self):
+        self.bot._wait = Mock(return_value=('rank_menu',))
+        self.bot._rankup = Mock(return_value='rest')
+        self.bot._state = Mock(return_value='rest')
+        self.bot._rest = Mock(side_effect=_Stopped)
+        self.bot._record = Mock()
+        result = self.bot.run()
+        self.bot._rest.assert_called_once()
+        self.bot._state.assert_not_called()
+        self.assertEqual(result['status'], 'stopped')
+
+    def test_rank_menu_result_map_counts_node_without_event_wait(self):
+        self.bot._wait = Mock(side_effect=[('rank_menu',), _Stopped])
+        self.bot._rankup = Mock(return_value='map')
+        self.bot._state = Mock(return_value='map')
+        self.bot._record = Mock()
+        result = self.bot.run()
+        self.bot._state.assert_not_called()
+        self.assertEqual(self.bot.stats['nodes'], 1)
+        self.assertEqual(result['status'], 'stopped')
+
+    def test_cn_completed_rest_screen_is_rest_with_leave_control(self):
+        frame = read_image(str(ROOT / 'tests/fixtures/chaos_cn_rest_done_live.png'))
+        self.assertEqual(self.observer.classify(frame), 'rest')
+        self.assertEqual(self.observer.find(frame, 'rest_done'), (1170, 172, 43, 42))
+        self.assertEqual(self.observer.find(frame, 'leave'), (938, 628, 300, 64))
+
     def test_event_battle_can_finish_at_rank_reward(self):
         self.bot._capture = Mock(return_value=self.image('event_rank_reward_live.png'))
         self.bot._battle()

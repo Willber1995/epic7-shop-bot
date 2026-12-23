@@ -1477,8 +1477,17 @@ class NodeProgressionBot(KnightRecruitmentBot):
                 elif state == 'shop_exit_confirm': self._shop_confirm()
                 elif state == 'rank_reward': self._event_rank_reward()
                 elif state == 'rank_menu':
-                    self._rankup()
-                    self._state('이벤트 랭크업 후 결과', EVENT_FOLLOWUPS)
+                    after = self._rankup()
+                    if after == 'rest':
+                        # 从休息处升阶菜单直接恢复时，升阶完成后要交回休息处
+                        # 处理「离开」，不能按事件后续画面继续等待。
+                        self._rest()
+                    elif after == 'supply':
+                        self._supply()
+                    elif after == 'map':
+                        self.stats['nodes'] += 1
+                    else:
+                        self._state('이벤트 랭크업 후 결과', EVENT_FOLLOWUPS)
                 elif state in ('event','unknown_event'):
                     self.event_context = True
                     self._event()
