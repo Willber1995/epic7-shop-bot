@@ -164,6 +164,12 @@ class NodeObserver:
             }
         return results
 
+    def dead_rank_menu_rows(self, screen):
+        """Return the 「需要复活」 badges shown on dead hero rows of the rank menu."""
+        if not self.is_rank_menu(screen):
+            return []
+        return self.all(screen, 'revive_required')
+
     def find(self, screen, name, region=None):
         if region is None:
             if name in ('story_confirm', 'story_cancel'):

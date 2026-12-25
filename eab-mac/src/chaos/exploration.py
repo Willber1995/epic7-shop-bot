@@ -21,6 +21,11 @@ from src.log_retention import trim_records
 
 logger = logging.getLogger(__name__)
 
+
+class NoRankTarget(RuntimeError):
+    """Rank menu has no eligible priority hero (all maxed or need revive)."""
+
+
 EVENT_FOLLOWUPS = {'event_hero_menu', 'hero_departure', 'event_intro', 'map', 'battle_setup', 'battle', 'story', 'cn_story', 'story_confirm',
     'rank_menu', 'rank_result', 'rank_reward', 'event', 'unknown_event', 'event_result',
     'unknown_event_result', 'loot', 'event_loot_popup', 'event_loot_consume',
@@ -550,9 +555,27 @@ class NodeProgressionBot(KnightRecruitmentBot):
         if self.observer.classify(screen) != 'rank_menu': return None
         if self.observer.forbidden(screen):
             raise RuntimeError('랭크업 화면에서 금지 항목 발견')
+        dead_fn = getattr(self.observer, 'dead_rank_menu_rows', None)
+        dead_rows = dead_fn(screen) if callable(dead_fn) else []
+        if not isinstance(dead_rows, (list, tuple)):
+            dead_rows = []
+        scan_fn = getattr(self.observer, 'scan_rank_menu_heroes', None)
+        scan = scan_fn(screen) if callable(scan_fn) else {}
+        if not isinstance(scan, dict):
+            scan = {}
+        hero_to_class = getattr(self.observer, 'hero_to_class', None)
+        if not isinstance(hero_to_class, dict):
+            hero_to_class = {}
+        unavailable = []
         for i, target in enumerate(self.rank_priority):
             rank = self.observer.rank(screen, target)
             if rank is None:
+                target_class = hero_to_class.get(target, target)
+                if (scan or dead_rows) and target_class not in scan:
+                    logger.info('%s 不在可升阶列表（可能需要复活或已离队），跳过。',
+                                HERO_NAMES.get(target, target))
+                    unavailable.append(target)
+                    continue
                 sub_rank = None
                 for next_target in self.rank_priority[i+1:]:
                     try:
@@ -572,11 +595,18 @@ class NodeProgressionBot(KnightRecruitmentBot):
                 bounds = self.observer.find(screen, target)
                 return (target, rank, *bounds) if bounds else None
 
+        if unavailable:
+            names = '、'.join(HERO_NAMES.get(hero, hero) for hero in unavailable)
+            raise NoRankTarget(f'没有可升阶的优先英雄（{names} 可能需要复活或已离队，其余已满级）')
         last_hero = self.rank_priority[-1] if self.rank_priority else '영웅'
         raise RuntimeError(f'{HERO_NAMES.get(last_hero, last_hero)} 랭크업 가능 여부를 확인하지 못했습니다.')
 
     def _rankup(self):
-        target = self._wait('우선순위 랭크 확인', self._rank_target)
+        try:
+            target = self._wait('우선순위 랭크 확인', self._rank_target)
+        except NoRankTarget as exc:
+            logger.info('跳过本次升阶: %s', exc)
+            return 'no_rank_target'
         if self._rank_target(self._capture()) != target:
             raise RuntimeError('랭크업 대상이 변경됐습니다.')
         hero, old_rank, *bounds = target
@@ -596,12 +626,44 @@ class NodeProgressionBot(KnightRecruitmentBot):
         # and the card's rank-number position. _state requires stable frames.
         return self._dismiss_popup('랭크업 결과 닫기', 'rank_result', 'rank_close', EVENT_FOLLOWUPS | {'rest'})
 
+    def _leave_rank_menu_to_rest(self):
+        """没有可升阶英雄时，从升阶菜单返回休息处；不把空菜单当作事件画面等待。"""
+        screen = self._capture()
+        if self.observer.classify(screen) != 'rank_menu':
+            return self._state('升阶菜单关闭后画面确认', {'rest', 'map'})
+        point = self.observer.config.get('back_button_point', [40, 30])
+        self._tap((*point, 0, 0))
+        return self._state('升阶菜单返回休息处', {'rest', 'map'})
+
+    def _leave_rest_without_reward(self):
+        """没有可升阶的优先英雄时，放弃本次休息奖励并确认离开。"""
+        def leave_visible(s):
+            if self._classify(s) != 'rest':
+                return None
+            return self.observer.find(s, 'leave')
+        leave_btn = self._wait('休息处：无可用升阶目标，确认离开按钮', leave_visible)
+        if leave_visible(self._capture()) != leave_btn:
+            raise RuntimeError('休息处离开按钮发生变化')
+        self._tap(leave_btn)
+        state = self._state('休息处：跳过奖励提示确认', {'event_warning', 'story_confirm', 'unclaimed_reward', 'map'})
+        if state != 'map':
+            self._guarded_tap('休息处：确认放弃未选择奖励', 'event_warning', 'story_confirm', exiting=True)
+            self._state('休息处：确认离开后返回地图', {'map'})
+        self.stats['nodes'] += 1
+
     def _rest(self):
         screen = self._capture()
         if not self._find_control(screen, 'rest_done'):
             self._guarded_tap('휴식: 랭크업 선택', 'rest', 'detail_rest')
             self._state('랭크업 영웅 목록 대기', {'rank_menu'})
             state = self._rankup()
+            if state == 'no_rank_target':
+                state = self._leave_rank_menu_to_rest()
+                if state == 'rest':
+                    self._leave_rest_without_reward()
+                elif state == 'map':
+                    self.stats['nodes'] += 1
+                return
             self._settle_reward_popups(state, {'rest', 'map'})
             state = self._state('휴식 랭크업 결과 닫힘 및 복귀 확인', {'rest', 'map'})
             self._record('rankup_completed')
@@ -1478,7 +1540,13 @@ class NodeProgressionBot(KnightRecruitmentBot):
                 elif state == 'rank_reward': self._event_rank_reward()
                 elif state == 'rank_menu':
                     after = self._rankup()
-                    if after == 'rest':
+                    if after == 'no_rank_target':
+                        after = self._leave_rank_menu_to_rest()
+                        if after == 'rest':
+                            self._leave_rest_without_reward()
+                        elif after == 'map':
+                            self.stats['nodes'] += 1
+                    elif after == 'rest':
                         # 从休息处升阶菜单直接恢复时，升阶完成后要交回休息处
                         # 处理「离开」，不能按事件后续画面继续等待。
                         self._rest()

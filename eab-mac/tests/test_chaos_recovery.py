@@ -96,6 +96,35 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(self.bot.stats['nodes'], 1)
         self.assertEqual(result['status'], 'stopped')
 
+    def test_rank_menu_no_target_backs_out_and_leaves_rest(self):
+        self.bot._wait = Mock(side_effect=[('rank_menu',), _Stopped])
+        self.bot._rankup = Mock(return_value='no_rank_target')
+        self.bot._leave_rank_menu_to_rest = Mock(return_value='rest')
+        self.bot._leave_rest_without_reward = Mock()
+        self.bot._state = Mock()
+        self.bot._record = Mock()
+        result = self.bot.run()
+        self.bot._leave_rank_menu_to_rest.assert_called_once()
+        self.bot._leave_rest_without_reward.assert_called_once()
+        self.bot._state.assert_not_called()
+        self.assertEqual(result['status'], 'stopped')
+
+    def test_leave_rank_menu_taps_configured_back_point(self):
+        frame = read_image(str(ROOT / 'tests/fixtures/chaos_cn_rank_menu_dead_heroes.png'))
+        self.bot._capture = Mock(return_value=frame)
+        self.bot._tap = Mock()
+        self.bot._state = Mock(return_value='rest')
+        self.assertEqual(self.bot._leave_rank_menu_to_rest(), 'rest')
+        self.bot._tap.assert_called_once_with((40, 30, 0, 0))
+
+    def test_cn_active_rest_and_skip_reward_confirmation_are_recognized(self):
+        active = read_image(str(ROOT / 'tests/fixtures/chaos_cn_rest_active_dead_heroes.png'))
+        self.assertEqual(self.observer.classify(active), 'rest')
+        self.assertEqual(self.observer.find(active, 'leave'), (938, 628, 300, 64))
+        dialog = read_image(str(ROOT / 'tests/fixtures/chaos_cn_rest_skip_confirm.png'))
+        self.assertEqual(self.observer.classify(dialog), 'event_warning')
+        self.assertEqual(self.observer.find(dialog, 'story_confirm'), (649, 430, 198, 60))
+
     def test_cn_completed_rest_screen_is_rest_with_leave_control(self):
         frame = read_image(str(ROOT / 'tests/fixtures/chaos_cn_rest_done_live.png'))
         self.assertEqual(self.observer.classify(frame), 'rest')

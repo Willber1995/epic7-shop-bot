@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 import cv2
 
-from src.chaos.exploration import ExplorationBot, NodeProgressionBot
+from src.chaos.exploration import ExplorationBot, NoRankTarget, NodeProgressionBot
 from src.chaos.node_observer import NodeObserver
 from src.image_matcher import read_image
 
@@ -56,6 +56,15 @@ class NodeImagesTest(unittest.TestCase):
         no_icon[634:689, 308:366] = 0
         self.assertIsNone(self.observer.find(no_icon, 'map_footer'))
         self.assertNotEqual(self.observer.classify(no_icon), 'map')
+
+    def test_cn_rank_menu_dead_heroes_are_marked_by_revive_badges(self):
+        screen = read_image(str(ROOT / 'tests/fixtures/chaos_cn_rank_menu_dead_heroes.png'))
+        self.assertEqual(self.observer.classify(screen), 'rank_menu')
+        self.assertEqual(self.observer.dead_rank_menu_rows(screen),
+                         [(352, 198, 27, 27), (352, 303, 27, 27)])
+        scan = self.observer.scan_rank_menu_heroes(screen)
+        self.assertEqual({k: v['rank'] for k, v in scan.items()},
+                         {'soul_weaver': 1, 'warrior': 5})
 
     def test_three_hero_map_resume_does_not_restart_recruitment(self):
         screen = self.screen('map_after_hero_departure_local_live.png')
@@ -232,6 +241,35 @@ class NodeFlowTest(unittest.TestCase):
         self.bot.rank_priority = ['wukong', 'jenua']
         self.observer.rank.side_effect = [None, 2, 2]
         self.assertEqual(self.bot._rank_target(None), ('jenua', 2, 10, 20, 30, 40))
+
+    def test_rank_priority_skips_dead_rows_and_raises_no_target(self):
+        self.observer.classify.return_value = 'rank_menu'
+        self.observer.forbidden.return_value = []
+        self.observer.find.return_value = (10, 20, 30, 40)
+        self.observer.dead_rank_menu_rows.return_value = [(1, 2, 3, 4), (5, 6, 7, 8)]
+        self.observer.scan_rank_menu_heroes.return_value = {
+            'soul_weaver': {'rank': 1}, 'warrior': {'rank': 5}}
+        self.observer.hero_to_class = {
+            'wukong': 'warrior', 'rhianna_luciella': 'thief',
+            'arowell': 'knight', 'destina': 'soul_weaver'}
+        self.bot.rank_priority = ['wukong', 'rhianna_luciella', 'arowell']
+        self.observer.rank.side_effect = [5, None, None]
+        with self.assertRaises(NoRankTarget):
+            self.bot._rank_target(None)
+
+    def test_rank_priority_after_dead_rows_can_choose_next_alive_hero(self):
+        self.observer.classify.return_value = 'rank_menu'
+        self.observer.forbidden.return_value = []
+        self.observer.find.return_value = (10, 20, 30, 40)
+        self.observer.dead_rank_menu_rows.return_value = [(1, 2, 3, 4), (5, 6, 7, 8)]
+        self.observer.scan_rank_menu_heroes.return_value = {
+            'soul_weaver': {'rank': 1}, 'warrior': {'rank': 5}}
+        self.observer.hero_to_class = {
+            'wukong': 'warrior', 'rhianna_luciella': 'thief',
+            'destina': 'soul_weaver'}
+        self.bot.rank_priority = ['wukong', 'rhianna_luciella', 'destina']
+        self.observer.rank.side_effect = [5, None, 1]
+        self.assertEqual(self.bot._rank_target(None), ('destina', 1, 10, 20, 30, 40))
 
     def test_new_frame_change_prevents_click(self):
         self.bot._wait=Mock(return_value=(1,2,3,4));self.bot._capture=Mock(return_value=None)
